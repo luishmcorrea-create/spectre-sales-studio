@@ -14,20 +14,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ambiente:
-    runs-on: windows-2025
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - run: node .github/teste-perfil.cjs
   verificar:
-    if: github.event.repository.private == false && github.event_name != 'pull_request'
+    if: github.event.repository.private == false
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15]
+        os: [windows-2025, ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
@@ -49,9 +41,9 @@ jobs:
       - name: Confirmar plataforma e carregar módulos nativos
         run: node --input-type=module -e "import sharp from 'sharp'; console.log(process.platform, process.arch, sharp.versions.vips)"
       - name: Instalar a versão publicada por npx e reabrir em perfil limpo
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         timeout-minutes: 6
-        run: python3 packaging/smoke-release.py
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} packaging/smoke-release.py
       - name: Executar suíte completa no Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -68,10 +60,6 @@ jobs:
             New-Item -ItemType Directory -Path $dir -Force | Out-Null
           }
           node -e "const fs=require('node:fs');const assert=require('node:assert/strict');for(const dir of [require('node:os').tmpdir(),process.env.LOCALAPPDATA])assert.equal(fs.realpathSync(dir),dir)"
-          # Inicializar o Windows PowerShell no perfil novo antes dos testes cronometrados.
-          $shell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-          & $shell -NoLogo -NoProfile -NonInteractive -Command 'Add-Type -AssemblyName System.Security -ErrorAction Stop'
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell indisponível' }
           node --test --test-concurrency=2 tests/*.test.ts
       - name: Verificar geração e leitura do PDF no macOS e Linux
         if: runner.os != 'Windows'

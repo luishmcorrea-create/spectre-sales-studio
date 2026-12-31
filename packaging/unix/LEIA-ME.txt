@@ -1,5 +1,5 @@
 SPECTRE SALES STUDIO
-0.1.0-beta.1 · @ALVO@
+0.1.0-beta.2 · @ALVO@
 
 1. Extraia o pacote inteiro em sua pasta pessoal.
 2. Abra “Abrir Spectre@EXT@”. No Linux, escolha executar no terminal.

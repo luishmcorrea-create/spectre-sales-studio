@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=en"><img src="docs/readme/en-demo.svg" width="188" height="48" alt="Try the demo"></a>&nbsp;&nbsp;
-  <a href="https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip"><img src="docs/readme/en-download.svg" width="188" height="48" alt="Download ZIP · 7.6 MB"></a>&nbsp;&nbsp;
+  <a href="https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre-sales-studio-0.1.0-beta.2-source.zip"><img src="docs/readme/en-download.svg" width="188" height="48" alt="Download ZIP · 7.6 MB"></a>&nbsp;&nbsp;
   <a href="https://luishmcorrea-create.github.io/spectre-sales-studio/?lang=en#film"><img src="docs/readme/en-video.svg" width="188" height="48" alt="Watch the video · 50 s"></a>
 </p>
 
@@ -16,14 +16,14 @@ Answer eight questions, choose what your AI can read and review each page before
 
 Explore samples without an account or a key. For your own proposals, bring your AI account. Your provider may charge for usage.
 
-[★ If Spectre helped you, give it a star on GitHub.](https://github.com/luishmcorrea-create/spectre-sales-studio) &nbsp; · &nbsp; [How to contribute](#community) &nbsp; · &nbsp; [v0.1.0-beta.1](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/tag/v0.1.0-beta.1)
+[★ If Spectre helped you, give it a star on GitHub.](https://github.com/luishmcorrea-create/spectre-sales-studio) &nbsp; · &nbsp; [How to contribute](#community) &nbsp; · &nbsp; [v0.1.0-beta.2](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/tag/v0.1.0-beta.2)
 
 ## Install with one command
 
 With **Node.js 24 and npm**, paste this line into a local terminal, including one used by Claude Code or Codex.
 
 ```sh
-npx --yes --ignore-scripts https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre.tgz
+npx --yes --ignore-scripts https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre.tgz
 ```
 
 In Windows PowerShell use `npx.cmd` instead of `npx`. The [launcher](packaging/start.mjs) verifies the ZIP, installs dependencies and opens the app. Keep your terminal open. Repeat to relaunch. The installation lives in `.spectre-sales-studio` in your home folder. On Windows x64 without Node.js, extract the ZIP and open `Abrir Spectre.cmd`.
@@ -99,7 +99,7 @@ Answer eight questions and decide which excerpts the AI may use and which may ap
 <details>
 <summary><strong>Run locally</strong></summary>
 
-On Windows x64, extract the [official ZIP](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip) and open **Abrir Spectre.cmd**. The first launch needs internet to download dependencies. Keep Windows protections enabled. On macOS and Linux, use the source commands below. Native installers are still under evaluation.
+On Windows x64, extract the [official ZIP](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre-sales-studio-0.1.0-beta.2-source.zip) and open **Abrir Spectre.cmd**. The first launch needs internet to download dependencies. Keep Windows protections enabled. On macOS and Linux, use the source commands below. Native installers are still under evaluation.
 
 To run from this source copy, use Node.js 24, pnpm 11 and an installed copy of Chrome or Edge. Open a terminal in the folder containing `package.json`. The first dependency installation requires internet access.
 

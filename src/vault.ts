@@ -39,7 +39,7 @@ const valid = (s:string) => typeof s === 'string' && /^[!-~]{8,512}$/.test(s)
 const prelude = (purpose:typeof providers[Provider]['purpose'])=>`
 $ErrorActionPreference = 'Stop'
 try {
-  Add-Type -AssemblyName System.Security
+  [void][System.Reflection.Assembly]::Load('System.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a')
   $scope = [System.Security.Cryptography.DataProtectionScope]::CurrentUser
   $purpose = [System.Text.Encoding]::ASCII.GetBytes('Prism Sales Studio / ${purpose} / v1')
   $stream = [System.IO.MemoryStream]::new()

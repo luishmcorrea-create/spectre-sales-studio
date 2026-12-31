@@ -44,7 +44,7 @@ def packages(target):
                 files['app/node_modules/'+f.relative_to(modules).as_posix()]=protected_file(f)
     files[f'app/node_modules/{canvas}/LICENSE']=protected_file(modules/'@napi-rs/canvas/LICENSE')
     files['TERCEIROS.txt']=('\n'.join([
-        'Spectre Sales Studio | 0.1.0-beta.1 · '+target,
+        'Spectre Sales Studio | 0.1.0-beta.2 · '+target,
         f'Node.js {VERSION} | https://nodejs.org/dist/v{VERSION}/ | runtime/LICENSE',
         'Manrope, Instrument Serif e Lucide | Avisos e licenças em app/public/ui.',
         'Newsreader | Copyright 2020 The Newsreader Project Authors | SIL OFL 1.1 | app/public/ui/LICENSE-newsreader.txt',

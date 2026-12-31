@@ -1,6 +1,6 @@
 # Créditos e licenças de terceiros
 
-Spectre Sales Studio · 0.1.0-beta.1
+Spectre Sales Studio · 0.1.0-beta.2
 
 Este registro identifica componentes usados nesta versão. Os direitos de cada autor continuam sujeitos às respectivas licenças. Consulte a [situação da licença do projeto](LICENSE.md). Conserve este arquivo, a pasta [licenses](licenses/) e os avisos que acompanham cada pacote ao fazer cópias.
 

@@ -2,7 +2,7 @@
 import json, os, re, shutil, subprocess, tempfile, urllib.request
 from pathlib import Path
 
-url = 'https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre.tgz'
+url = 'https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre.tgz'
 assert os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
 npx = shutil.which('npx.cmd' if os.name == 'nt' else 'npx')
 with tempfile.TemporaryDirectory() as tmp:

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=pt"><img src="docs/readme/pt-demo.svg" width="188" height="48" alt="Testar a demo"></a>&nbsp;&nbsp;
-  <a href="https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip"><img src="docs/readme/pt-download.svg" width="188" height="48" alt="Baixar ZIP · 7,6 MB"></a>&nbsp;&nbsp;
+  <a href="https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre-sales-studio-0.1.0-beta.2-source.zip"><img src="docs/readme/pt-download.svg" width="188" height="48" alt="Baixar ZIP · 7,6 MB"></a>&nbsp;&nbsp;
   <a href="https://luishmcorrea-create.github.io/spectre-sales-studio/?lang=pt#film"><img src="docs/readme/pt-video.svg" width="188" height="48" alt="Assistir ao vídeo · 50 s"></a>
 </p>
 
@@ -16,19 +16,19 @@ Responda a oito perguntas, escolha o que a IA pode ler e revise cada página ant
 
 Explore os exemplos sem cadastro ou chave. Em propostas próprias, você pode usar sua conta de IA. O provedor pode cobrar pelo uso.
 
-[★ Se o Spectre te ajudou, deixe uma estrela no GitHub.](https://github.com/luishmcorrea-create/spectre-sales-studio) &nbsp; · &nbsp; [Quero contribuir](#community) &nbsp; · &nbsp; [v0.1.0-beta.1](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/tag/v0.1.0-beta.1)
+[★ Se o Spectre te ajudou, deixe uma estrela no GitHub.](https://github.com/luishmcorrea-create/spectre-sales-studio) &nbsp; · &nbsp; [Quero contribuir](#community) &nbsp; · &nbsp; [v0.1.0-beta.2](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/tag/v0.1.0-beta.2)
 
 ## Instale com um comando
 
 Com **Node.js 24 e npm**, cole no terminal local do Claude Code, Codex ou outro assistente. Funciona também em um terminal comum.
 
 ```sh
-npx --yes --ignore-scripts https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre.tgz
+npx --yes --ignore-scripts https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre.tgz
 ```
 
 No PowerShell do Windows, use `npx.cmd` no lugar de `npx`. O comando baixa o ZIP oficial, confere a integridade, instala as dependências e abre o navegador. Mantenha o terminal aberto. Repita o comando para reabrir. [Ver o iniciador](packaging/start.mjs) · [Onde fica instalado e como remover](docs/instalacao.md).
 
-**Sem Node.js no Windows x64?** Extraia o [ZIP](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip) e abra `Abrir Spectre.cmd`. Na primeira abertura, confirme os downloads.
+**Sem Node.js no Windows x64?** Extraia o [ZIP](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre-sales-studio-0.1.0-beta.2-source.zip) e abra `Abrir Spectre.cmd`. Na primeira abertura, confirme os downloads.
 
 ## Veja o que chega ao cliente
 
@@ -103,7 +103,7 @@ Responda às perguntas e escolha quais trechos podem entrar na IA e no PDF. Revi
 <details>
 <summary><strong>Execução local</strong></summary>
 
-No Windows x64, extraia o [ZIP oficial](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip) e abra **Abrir Spectre.cmd**. A primeira abertura precisa de internet para preparar as dependências. Confira o [passo a passo](docs/windows.md). Mantenha as proteções do Windows ativas. No macOS ou Linux, use os comandos abaixo. A beta inclui o código-fonte. Os instaladores nativos continuam em avaliação.
+No Windows x64, extraia o [ZIP oficial](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre-sales-studio-0.1.0-beta.2-source.zip) e abra **Abrir Spectre.cmd**. A primeira abertura precisa de internet para preparar as dependências. Confira o [passo a passo](docs/windows.md). Mantenha as proteções do Windows ativas. No macOS ou Linux, use os comandos abaixo. A beta inclui o código-fonte. Os instaladores nativos continuam em avaliação.
 
 Com o código desta cópia, Node.js 24, pnpm 11 e Chrome ou Edge instalado, abra um terminal na pasta que contém `package.json`. A instalação das dependências precisa de internet na primeira vez.
 

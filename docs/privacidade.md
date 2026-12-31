@@ -71,7 +71,7 @@ Autorizar um link no PDF permite que o leitor abra o destino. **Testar o link** 
 3. Antes de remover dados locais, encerre o servidor e confirme o projeto e o destino corretos. Verifique também cópias baixadas, lixeira, sincronização e backups. Desinstalar o aplicativo ou retirar permissões de um trecho não apaga cópias antigas nem envios anteriores.
 4. Para relatar um erro comum, reproduza-o com uma proposta fictícia e abra o [gerador offline](relato.html). O gerador não envia o relato. Se houver exposição de dados, consulte [Segurança](../SECURITY.md).
 
-Referência técnica da cópia `0.1.0-beta.1`, revista em 30 de dezembro de 2026. Consulte o código de [armazenamento](../src/storage.ts), [conexões](../src/connections.ts), [chaves](../src/vault.ts), [busca](../src/web-search.ts), [imagens](../src/imagery.ts) e [entrega](../src/release.ts).
+Referência técnica da cópia `0.1.0-beta.2`, revista em 30 de dezembro de 2026. Consulte o código de [armazenamento](../src/storage.ts), [conexões](../src/connections.ts), [chaves](../src/vault.ts), [busca](../src/web-search.ts), [imagens](../src/imagery.ts) e [entrega](../src/release.ts).
 
 ## English
 

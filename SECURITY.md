@@ -31,7 +31,7 @@ Descreva o resultado esperado, o observado e o impacto. Se já tiver passos para
 
 ## Limites da avaliação
 
-A versão de referência é `0.1.0-beta.1`. Ainda não há política pública de suporte a versões ou atualizações automáticas de segurança. Consulte a [compatibilidade](docs/compatibilidade.md) antes de escolher uma conexão.
+A versão de referência é `0.1.0-beta.2`. Ainda não há política pública de suporte a versões ou atualizações automáticas de segurança. Consulte a [compatibilidade](docs/compatibilidade.md) antes de escolher uma conexão.
 
 O servidor atende ao próprio computador e confere a origem e a sessão das solicitações. A biblioteca permanece legível no disco. Processos, extensões ou pessoas com acesso ao mesmo perfil podem alcançar dados locais. Não exponha o servidor na rede nem encaminhe sua porta. Use uma conta de teste e dados fictícios ao avaliar esta cópia.
 

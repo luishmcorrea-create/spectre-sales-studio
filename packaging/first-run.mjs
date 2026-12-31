@@ -15,7 +15,7 @@ const integrity='XN6SW08HX3Jetx+64YpC/+eEUkeJ8ZthxzHLhyHsKKruFg4BqNWvT+2ypCzb8wD
 const modules='8a69ab3a6bdb20214bb4b4f9d0ef661e83b3f4ee61f47919d4278c9706809739'
 const runtime='a45c6671e72544b150e6a65e2e9bf25d7e483fda207223fbd041aaa8f63e6798'
 const pinned={
-  'package.json':'b434904f0a454d8567729dfdbc7d4550a8cb51e67e7b7ef05dd43aa414ac9eee',
+  'package.json':'9850b03e5f6da7e0559460520b9903a34dc314dc177d683dc5b37679078f28e4',
   'pnpm-lock.yaml':'320884a89c20842bdc2efec5c76135b1aefda8b79872e058f7de2d1aa42e2b80'
 }
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')

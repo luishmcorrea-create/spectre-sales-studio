@@ -65,7 +65,7 @@ try{
     assert(fs.statSync(path.join(app,'public/ui',name)).size>0,'Faltou o recurso '+name)
   }
   const version=JSON.parse(fs.readFileSync(path.join(app,'package.json'),'utf8')).version
-  assert.equal(version,'0.1.0-beta.1')
+  assert.equal(version,'0.1.0-beta.2')
   report.version=version
   const source=path.resolve(import.meta.dirname,'../..')
   const expected=['src','public','licenses'].flatMap(root=>fs.readdirSync(path.join(source,root),{recursive:true}).map(n=>path.join(root,n)).filter(n=>fs.statSync(path.join(source,n)).isFile()))
