@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15]
+        os: [windows-2022, ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
@@ -40,6 +40,10 @@ jobs:
           pnpm check
       - name: Confirmar plataforma e carregar módulos nativos
         run: node --input-type=module -e "import sharp from 'sharp'; console.log(process.platform, process.arch, sharp.versions.vips)"
+      - name: Instalar a versão publicada por npx e reabrir em perfil limpo
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        timeout-minutes: 6
+        run: python3 packaging/smoke-release.py
       - name: Executar suíte completa no Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -56,6 +60,10 @@ jobs:
             New-Item -ItemType Directory -Path $dir -Force | Out-Null
           }
           node -e "const fs=require('node:fs');const assert=require('node:assert/strict');for(const dir of [require('node:os').tmpdir(),process.env.LOCALAPPDATA])assert.equal(fs.realpathSync(dir),dir)"
+          # Inicializar o Windows PowerShell no perfil novo antes dos testes cronometrados.
+          $shell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+          & $shell -NoLogo -NoProfile -NonInteractive -Command 'Add-Type -AssemblyName System.Security -ErrorAction Stop'
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell indisponível' }
           node --test --test-concurrency=2 tests/*.test.ts
       - name: Verificar geração e leitura do PDF no macOS e Linux
         if: runner.os != 'Windows'
@@ -64,8 +72,4 @@ jobs:
         run: |
           pnpm exec playwright-core install --only-shell chromium
           node --test --test-concurrency=2 tests/quality-pdf.test.ts tests/depth.test.ts tests/illustrations.test.ts
-      - name: Instalar a versão publicada por npx e reabrir em perfil limpo
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        timeout-minutes: 6
-        run: python3 packaging/smoke-release.py
 
