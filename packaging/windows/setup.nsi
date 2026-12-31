@@ -8,7 +8,7 @@ RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\Spectre Sales Studio"
 SetCompressor /SOLID zlib
 SetOverwrite off
-BrandingText "Spectre Sales Studio   |   0.1.0-beta.1"
+BrandingText "Spectre Sales Studio   |   0.1.0-beta.2"
 !define MUI_ICON ".work\Spectre.ico"
 !define MUI_UNICON ".work\Spectre.ico"
 !define MUI_WELCOMEFINISHPAGE_BITMAP ".work\Spectre.bmp"

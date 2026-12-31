@@ -40,11 +40,27 @@ jobs:
           pnpm check
       - name: Confirmar plataforma e carregar módulos nativos
         run: node --input-type=module -e "import sharp from 'sharp'; console.log(process.platform, process.arch, sharp.versions.vips)"
+      - name: Instalar a versão publicada por npx e reabrir em perfil limpo
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        timeout-minutes: 6
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} packaging/smoke-release.py
       - name: Executar suíte completa no Windows
         if: runner.os == 'Windows'
-        env:
-          SPECTRE_HOME: ${{ runner.temp }}/spectre-teste
-        run: node --test --test-concurrency=2 tests/*.test.ts
+        shell: pwsh
+        run: |
+          # O TEMP do Windows pode usar um alias 8.3. O cofre e a geração de
+          # imagens recusam redirecionamentos. Use o caminho físico no teste.
+          $root = node -p "require('node:fs').realpathSync.native(process.env.RUNNER_TEMP)"
+          $env:TEMP = Join-Path $root 'spectre-tmp'
+          $env:TMP = $env:TEMP
+          $env:LOCALAPPDATA = Join-Path $root 'spectre-local'
+          $env:CODEX_HOME = Join-Path $root 'spectre-cli'
+          $env:SPECTRE_HOME = Join-Path $root 'spectre-projetos'
+          foreach ($dir in @($env:TEMP, $env:LOCALAPPDATA, $env:CODEX_HOME, $env:SPECTRE_HOME)) {
+            New-Item -ItemType Directory -Path $dir -Force | Out-Null
+          }
+          node -e "const fs=require('node:fs');const assert=require('node:assert/strict');for(const dir of [require('node:os').tmpdir(),process.env.LOCALAPPDATA])assert.equal(fs.realpathSync(dir),dir)"
+          node --test --test-concurrency=2 tests/*.test.ts
       - name: Verificar geração e leitura do PDF no macOS e Linux
         if: runner.os != 'Windows'
         env:
@@ -52,8 +68,4 @@ jobs:
         run: |
           pnpm exec playwright-core install --only-shell chromium
           node --test --test-concurrency=2 tests/quality-pdf.test.ts tests/depth.test.ts tests/illustrations.test.ts
-      - name: Instalar a versão publicada por npx e reabrir em perfil limpo
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        timeout-minutes: 6
-        run: python3 packaging/smoke-release.py
 

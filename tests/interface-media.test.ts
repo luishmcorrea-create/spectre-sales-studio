@@ -114,6 +114,7 @@ test('interface de materiais, original, cena, notas salvas e comparação antes 
   assert(await page.locator('#export').isDisabled())
   await page.frameLocator('#page').locator('article[data-page="1"] .logo img').waitFor({state:'visible'})
   await click('whole')
+  await page.waitForFunction(()=>document.activeElement?.id==='note-all')
   await click('revise')
   await page.locator('[data-mode="api"]').click()
   assert.equal(await page.locator('.providers button').count(),4)

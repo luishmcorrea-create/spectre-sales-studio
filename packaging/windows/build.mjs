@@ -102,7 +102,7 @@ for(const dep of Object.keys(pkg.dependencies))visit(source,dep)
 for(const dep of ['@img/sharp-win32-x64','@napi-rs/canvas-win32-x64-msvc'])if(!packages.has(dep))throw Error('Dependência nativa ausente '+dep)
 copy(path.join(root,'node_modules/@napi-rs/canvas/LICENSE'),path.join(root,'node_modules/@napi-rs/canvas-win32-x64-msvc/LICENSE'))
 const notices=[
-  'Spectre Sales Studio | 0.1.0-beta.1 · Windows x64',
+  'Spectre Sales Studio | 0.1.0-beta.2 · Windows x64',
   'Node.js v24.24.0 | https://nodejs.org/dist/v24.24.0/ | Consulte LICENSE-node.txt.',
   'Manrope, Instrument Serif e Lucide | Avisos e licenças em public/ui.',
   'Newsreader | Copyright 2020 The Newsreader Project Authors | SIL OFL 1.1 | public/ui/LICENSE-newsreader.txt',

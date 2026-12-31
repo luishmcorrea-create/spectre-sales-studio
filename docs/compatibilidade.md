@@ -1,6 +1,6 @@
 # Conexões e compatibilidade
 
-**0.1.0-beta.1 · 30 de dezembro de 2026** · [Instalação](instalacao.md) · [Privacidade](privacidade.md)
+**0.1.0-beta.2 · 30 de dezembro de 2026** · [Instalação](instalacao.md) · [Privacidade](privacidade.md)
 
 O exemplo e a edição manual funcionam sem conexão. A pessoa escolhe quando transmitir dados. Pesquisa na web e criação de imagens exigem autorização separada. A criação do PDF roda no computador, com Chrome, Edge ou Chromium compatível.
 

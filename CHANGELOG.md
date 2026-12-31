@@ -1,3 +1,10 @@
+# Notas da versão 0.1.0-beta.2
+
+**30 de dezembro de 2026**
+
+- Corrigida a espera ao iniciar o cofre de chaves em ambientes Windows. O Spectre carrega diretamente o componente de segurança do .NET Framework instalado com o sistema. A proteção por usuário e as chaves já salvas permanecem compatíveis.
+- Os testes do Windows usam pastas temporárias isoladas. O teste de revisão aguarda o foco antes de continuar.
+
 # Notas da versão 0.1.0-beta.1
 
 **Primeira beta · 30 de dezembro de 2026**
