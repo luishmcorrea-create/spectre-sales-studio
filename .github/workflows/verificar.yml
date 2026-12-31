@@ -41,7 +41,10 @@ jobs:
       - name: Confirmar plataforma e carregar módulos nativos
         run: node --input-type=module -e "import sharp from 'sharp'; console.log(process.platform, process.arch, sharp.versions.vips)"
       - name: Instalar a versão publicada por npx e reabrir em perfil limpo
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        # O teste aponta para o pacote já publicado e usa um perfil descartável.
+        if: github.event_name != 'push'
+        env:
+          PYTHONUTF8: '1'
         timeout-minutes: 6
         run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} packaging/smoke-release.py
       - name: Executar suíte completa no Windows
