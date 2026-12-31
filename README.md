@@ -1,14 +1,22 @@
-![Spectre Sales Studio](docs/img/capa.png)
+<p align="center"><strong>Português</strong> &nbsp; · &nbsp; <a href="README.en.md">English</a> &nbsp; · &nbsp; <a href="README.es.md">Español</a></p>
 
-# Spectre Sales Studio
+<a href="https://luishmcorrea-create.github.io/spectre-sales-studio/?lang=pt"><img src="docs/readme/spectre.svg" alt="Spectre Sales Studio · Do briefing à apresentação comercial em PDF" width="100%"></a>
 
-**Português** · [English](README.en.md) · [Español](README.es.md)
+<p align="center">
+  <a href="https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=pt"><img src="docs/readme/pt-demo.svg" width="188" height="48" alt="Testar a demo"></a>&nbsp;&nbsp;
+  <a href="https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip"><img src="docs/readme/pt-download.svg" width="188" height="48" alt="Baixar ZIP · 7,6 MB"></a>&nbsp;&nbsp;
+  <a href="https://luishmcorrea-create.github.io/spectre-sales-studio/?lang=pt#film"><img src="docs/readme/pt-video.svg" width="188" height="48" alt="Assistir ao vídeo · 50 s"></a>
+</p>
 
-Monte uma apresentação de vendas que o comprador consiga encaminhar e explicar. O Spectre parte de oito perguntas, mostra o que sustenta cada argumento e ajuda a revisar a proposta antes de gerar o PDF.
+<p align="center"><strong>Gratuito · Roda no seu computador · 15 idiomas · Licença MIT</strong></p>
 
-É um projeto comunitário, gratuito e local. Você pode experimentar sem conta, sem chave e sem usar IA. Serviços externos podem cobrar pelo uso.
+# Do briefing à apresentação comercial em PDF
 
-**[Ver a demonstração](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html)** · **[Baixar para Windows x64](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip)** · [Assistir ao vídeo](https://luishmcorrea-create.github.io/spectre-sales-studio/) · [PDF](docs/Casa-de-Junho.pdf) · [GitHub Releases](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/tag/v0.1.0-beta.1)
+Responda a oito perguntas, escolha o que a IA pode ler e revise cada página antes de enviar. O Spectre Sales Studio cria uma versão vertical para o celular e outra horizontal para a reunião.
+
+Explore os exemplos sem cadastro ou chave. Em propostas próprias, você pode usar sua conta de IA. O provedor pode cobrar pelo uso.
+
+[★ Se o Spectre te ajudou, deixe uma estrela no GitHub.](https://github.com/luishmcorrea-create/spectre-sales-studio) &nbsp; · &nbsp; [Quero contribuir](#community) &nbsp; · &nbsp; [v0.1.0-beta.1](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/tag/v0.1.0-beta.1)
 
 ## Instale com um comando
 
@@ -20,7 +28,32 @@ npx --yes --ignore-scripts https://github.com/luishmcorrea-create/spectre-sales-
 
 No PowerShell do Windows, use `npx.cmd` no lugar de `npx`. O comando baixa o ZIP oficial, confere a integridade, instala as dependências e abre o navegador. Mantenha o terminal aberto. Repita o comando para reabrir. [Ver o iniciador](packaging/start.mjs) · [Onde fica instalado e como remover](docs/instalacao.md).
 
-**Sem Node.js no Windows x64?** Extraia o ZIP e abra `Abrir Spectre.cmd`. Na primeira abertura, confirme os downloads.
+**Sem Node.js no Windows x64?** Extraia o [ZIP](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip) e abra `Abrir Spectre.cmd`. Na primeira abertura, confirme os downloads.
+
+## Veja o que chega ao cliente
+
+Abra um PDF completo. Os três negócios são fictícios.
+
+| **Linha de Barro** | **Casa de Junho** | **Chave 15** |
+| :---: | :---: | :---: |
+| [![Linha de Barro](docs/img/Linha-de-Barro.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | [![Casa de Junho](docs/img/Casa-de-Junho.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | [![Chave 15](docs/img/Chave-15.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+| Cerâmica para restaurantes<br>[PDF · 5 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | Hospedagem para equipes<br>[PDF · 10 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | Oficina de bicicletas<br>[PDF · 8 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+
+<a id="community"></a>
+
+## Um jeito de contribuir hoje
+
+Criei o Spectre porque precisava montar uma apresentação para um projeto meu. É meu primeiro projeto open source. Se você trabalha com vendas, design, produto ou desenvolvimento, queria muito saber em que página você mudaria alguma coisa e por quê.
+
+| Se você gosta de… | Experimente |
+| --- | --- |
+| Vendas e design | [Abra a página 8](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=pt). Está claro quanto cada pessoa paga? Conte o que faltou. |
+| Idiomas | Abra a Chave 15 em outro idioma. A diferença entre o preço da revisão e o das peças continua clara? Sugira uma frase melhor. |
+| Código | [Acrescente um teste de revisão](tests/revisions.test.ts) que proteja o preço ao editar o texto de outra página. |
+
+**[Sugerir uma melhoria](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=improvement.yml)** · [Relatar um problema](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=bug.yml) · [Enviar uma contribuição](CONTRIBUTING.md)
+
+Use exemplos fictícios. Se encontrar um problema de segurança, [avise em privado](SECURITY.md).
 
 ## Uma página que muda a decisão
 
@@ -31,13 +64,14 @@ Uma equipe está cotando duas noites na Casa de Junho, uma pousada fictícia. Qu
 | ![Página 8 com a divisão das seis suítes para três tamanhos de grupo](docs/img/antes.png) | ![Página 8 com o preço total das duas noites e o valor por pessoa para cada grupo](docs/img/depois.png) |
 | A distribuição das camas ajuda a organizar a equipe. Ainda falta fazer a conta. | A casa custa **R$ 6.600 pelas duas noites**. Para 6 pessoas, são R$ 1.100 por pessoa. Para 8, R$ 825. Só com 12 o valor cai para R$ 550. |
 
-A [demonstração](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html) mostra essa mudança. Se tiver o repositório completo no computador, abra `docs/demo.html` no navegador. Para editar e exportar, use o aplicativo.
+A [demonstração](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=pt) mostra essa mudança. Se tiver o repositório completo no computador, abra `docs/demo.html` no navegador. Para editar e exportar, use o aplicativo.
 
-## Gere seu primeiro PDF sem IA
+## Para começar
+
+<details>
+<summary><strong>Gere seu primeiro PDF sem IA</strong></summary>
 
 Depois de [abrir o Spectre](docs/instalacao.md), siga este roteiro offline. A galeria traz três propostas fictícias. Folhear e voltar não cria um projeto.
-
-[Linha de Barro · 5 páginas](docs/Linha-de-Barro.pdf) · [Casa de Junho · 10 páginas](docs/Casa-de-Junho.pdf) · [Chave 15 · 8 páginas](docs/Chave-15.pdf)
 
 1. Em **Explorar exemplo**, escolha **Casa de Junho → Criar uma cópia**. Confira as oito respostas, a ficha vigente e a nota antiga marcada como privada.
 2. Clique em **Preparar estudo → Ver estudo pronto → Ver roteiro**. Confira as condições de preço na página 8. Siga com **Aprovar sequência → Aprovar direção → Ver páginas prontas**.
@@ -47,7 +81,10 @@ Depois de [abrir o Spectre](docs/instalacao.md), siga este roteiro offline. A ga
 
 [Ver a abertura](docs/img/inicio.png) · [Galeria](docs/img/galeria.png) · [Revisão](docs/img/revisao.png) · [Tela estreita](docs/img/mobile.png)
 
-## Crie uma proposta sua
+</details>
+
+<details>
+<summary><strong>Crie uma proposta sua</strong></summary>
 
 Escolha **Criar apresentação** e como quer usar a IA. Você pode trocar a conexão no topo da tela. O globo permite escolher entre 15 idiomas. O idioma da interface, o das perguntas e o do PDF podem ser diferentes. Parte das traduções é assistida.
 
@@ -61,7 +98,10 @@ Antes de enviar o projeto, os terminais e APIs exigem um teste autorizado com um
 
 Responda às perguntas e escolha quais trechos podem entrar na IA e no PDF. Revise as buscas e seus destinos antes de autorizar a pesquisa pública ou escolha **Usar só meus materiais**. Confira fontes, estratégia, sequência e arte antes de criar as páginas. O estudo propõe a extensão da apresentação conforme a oferta. A revisão permite ajustar o texto e comparar versões.
 
-## Execução local
+</details>
+
+<details>
+<summary><strong>Execução local</strong></summary>
 
 No Windows x64, extraia o [ZIP oficial](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.1/spectre-sales-studio-0.1.0-beta.1-source.zip) e abra **Abrir Spectre.cmd**. A primeira abertura precisa de internet para preparar as dependências. Confira o [passo a passo](docs/windows.md). Mantenha as proteções do Windows ativas. No macOS ou Linux, use os comandos abaixo. A beta inclui o código-fonte. Os instaladores nativos continuam em avaliação.
 
@@ -75,7 +115,9 @@ pnpm start
 
 Mantenha o terminal aberto. Se o navegador não abrir, use o endereço exibido. Para encerrar a sessão em todas as abas, use **Ajuda → Encerrar servidor local** ou pressione **Ctrl+C** no terminal. Fechar a aba deixa o servidor ativo.
 
-## Privacidade e colaboração
+</details>
+
+## Seus dados e a licença
 
 Os projetos são legíveis no disco. Confira [o que fica no computador e o que pode sair](docs/privacidade.md). Para relatar uma falha comum, use o [gerador offline de relato](docs/relato.html) com um exemplo fictício. Ele não envia o relato. Para problemas com exposição de dados, siga o [guia de segurança](SECURITY.md).
 
