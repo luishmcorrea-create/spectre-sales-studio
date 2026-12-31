@@ -1,0 +1,205 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+import { mkdir, mkdtemp, rm } from 'node:fs/promises'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { once } from 'node:events'
+import { exampleDeck,exampleStudy } from '../src/example.ts'
+
+test('primeiro acesso, quatro chats, API com resposta simulada, limites e retomada',async t=>{
+ const base=await mkdtemp(join(tmpdir(),'prism-setup-'))
+ process.env.SPECTRE_HOME=join(base,'work')
+ process.env.LOCALAPPDATA=join(base,'profile')
+ await mkdir(process.env.LOCALAPPDATA)
+ const {serve}=await import('../src/server.ts')
+ const {origin,server}=await serve()
+ const browser=await chromium.launch({channel:'chrome'}).catch(()=>chromium.launch({channel:'msedge'}))
+ const real=globalThis.fetch
+ t.after(async()=>{globalThis.fetch=real;await browser.close();server.close();await rm(base,{recursive:true,force:true})})
+ let count=0
+ // Marcadores descartáveis. O provedor é simulado neste próprio teste.
+ const key='teste-'+crypto.randomUUID()
+ const slowKey='lento-'+crypto.randomUUID()
+ const pending:AbortSignal[]=[]
+ globalThis.fetch=async(input,options)=>{
+   assert.equal(new URL(String(input)).hostname,'generativelanguage.googleapis.com')
+   if(new Headers(options?.headers).get('x-goog-api-key')===slowKey){
+     const signal=options?.signal
+     assert(signal)
+     pending.push(signal)
+     // A resposta fica pendente até o cancelamento chegar ao provedor simulado.
+     if(!signal.aborted)await once(signal,'abort')
+     throw signal.reason
+   }
+   count++
+   const request=JSON.parse(String(options?.body))
+   assert.equal(new Headers(options?.headers).get('x-goog-api-key'),key)
+   assert(!JSON.stringify(request).includes(key))
+   if(count===2)return new Response(JSON.stringify({error:{message:key}}),{status:429})
+   const value=count===1?{text:'cerâmica'}:count===3?exampleStudy:
+     {...exampleDeck,pages:exampleDeck.pages.map((item,i)=>({...item,id:'p0'+(i+1)}))}
+   return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify(value)}]},finishReason:'STOP'}]}))
+ }
+ const page=await browser.newPage({locale:'pt-BR',viewport:{width:1440,height:995}})
+ const errors:string[]=[]
+ page.setDefaultTimeout(7000)
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('request',req=>{if(req.url().startsWith('http')&&!req.url().startsWith(origin+'/'))errors.push('Rede externa')})
+ await page.addInitScript(()=>{
+   let copy=''
+   Object.defineProperty(navigator,'clipboard',{value:{writeText:async(s:string)=>{copy=s},readText:async()=>copy}})
+   window.open=((url:string)=>{document.body.dataset.opened=url;return null}) as typeof window.open
+ })
+ const visit=async(query:string)=>page.locator(query).first().click()
+ const click=(a:string)=>visit('[data-action="'+a+'"]')
+ const choose=(k:string)=>visit('[data-link="'+k+'"]')
+ const wait=(s:string)=>page.locator(s).first().waitFor({state:'visible'})
+ const caption=async(name:string)=>{
+   for(const width of [320,390,1440]){
+     await page.setViewportSize({width,height:width>500?995:844})
+     const offset=await page.evaluate(()=>{const main=document.querySelector('dialog[open]')||document.documentElement;return main.scrollWidth-main.clientWidth})
+     assert(offset<=1,name+' excede '+width+' px em '+offset+' px')
+     if(process.env.PRISM_SHOTS&&width!==320){
+       await page.screenshot({path:join(process.env.PRISM_SHOTS,name+width+'.png')})
+     }
+   }
+ }
+ await page.goto(origin)
+ await wait('.hero')
+ await caption('inicio')
+ await click('connect')
+ await wait('.providers')
+ assert.equal(await page.locator('.ways button').first().getAttribute('data-link'),'cli')
+ assert.equal(await page.locator('.ways [aria-pressed="true"]').getAttribute('data-link'),'cli')
+ assert.equal(await page.locator('.providers [aria-pressed="true"]').getAttribute('data-family'),'chatgpt')
+ await caption('contas')
+ await choose('manual')
+ await caption('pelochat')
+ await visit('[data-chat="claude"]')
+ await choose('cli')
+ await wait('[data-link="detect"]')
+ assert.equal(await page.locator('.providers button').count(),4)
+ assert.equal(await page.locator('[data-link="detect"]').textContent(),'Detectar Claude Code')
+ await caption('automatico')
+ for(const [id,name] of [['chatgpt','Codex'],['grok','Grok Build'],['gemini','Antigravity'],['claude','Claude Code']]){
+   await visit('[data-family="'+id+'"]')
+   assert.equal(await page.locator('[data-link="detect"]').textContent(),'Detectar '+name)
+ }
+ await choose('api')
+ await wait('#secret')
+ assert.equal(await page.getAttribute('[data-family="claude"]','aria-pressed'),'true')
+ assert.equal(await page.locator('.providers button').count(),4)
+ await caption('apis')
+ for(const [id,name] of [['chatgpt','OpenAI'],['grok','xAI'],['gemini','Google'],['claude','Anthropic']]){
+   await page.fill('#secret','never-forward-this')
+   await page.locator('[data-family="'+id+'"]').click()
+   await wait('#secret')
+   assert((await page.getAttribute('#secret','placeholder'))!.includes(name))
+   assert.equal(await page.inputValue('#secret'),'')
+ }
+ assert.equal(count,0)
+ await choose('manual')
+ assert.equal(await page.getAttribute('[data-chat="claude"]','aria-pressed'),'true')
+ await choose('use')
+ await page.waitForFunction(()=>document.querySelector('#linkLabel')?.textContent==='Claude')
+ await click('sample')
+  await page.locator('[data-example=barro]').click()
+  await page.locator('[data-copy-example]').click()
+ await click('prepare')
+ assert.equal(await page.locator('.choices [aria-pressed="true"]').getAttribute('data-mode'),'demo')
+ assert.equal(await page.locator('.choices [data-mode]:not([data-mode="demo"])').first().getAttribute('data-mode'),'cli')
+ await visit('[data-to="manual"]')
+ for(const [name,host] of [['chatgpt','chatgpt.com'],['claude','claude.ai'],['gemini','gemini.google.com'],['grok','grok.com']]){
+   await visit('.handoff [data-chat="'+name+'"]')
+   await click('copyOpen')
+   await page.waitForFunction(h=>document.body.dataset.opened==='https://'+h+'/',host)
+   assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('Linha de Barro'))
+ }
+ await visit('.handoff [data-chat="claude"]')
+ await page.evaluate(()=>window.scrollTo(0,195))
+ await caption('chat')
+ await page.evaluate(async s=>navigator.clipboard.writeText(s),JSON.stringify(exampleStudy))
+ await click('paste')
+ await wait('#validation .notice')
+ await visit('[data-mode="api"]')
+ await wait('.providers')
+ assert.equal(await page.getAttribute('.providers [data-to="anthropic"]','aria-pressed'),'true')
+ assert.equal(await page.locator('.providers button').count(),4)
+ await visit('.providers [data-to="gemini"]')
+ await visit('#configure')
+ await wait('#secret')
+ await caption('chave')
+ assert.equal(await page.getAttribute('#secret','type'),'password')
+ await page.fill('#secret',slowKey)
+ await page.locator('#probeConsent').check()
+ await choose('probe')
+ const progress=page.locator('.setup .inlineProgress')
+ await progress.locator('[role=status]').filter({hasText:/Aguardando a resposta do Gemini/}).waitFor()
+ await page.waitForFunction(()=>/^(?!00:00)\d\d:\d\d$/.test(document.querySelector('.setup .busyElapsed')?.textContent||''))
+ assert.equal(await progress.count(),1)
+ assert.equal(await progress.locator('[role=status]').count(),1)
+ assert.equal(await progress.locator('.busyElapsed').getAttribute('aria-hidden'),'true')
+ assert(!(await progress.innerText()).includes(slowKey))
+ await caption('aguardando-gemini')
+ assert.equal(pending.length,1)
+ assert(!pending[0].aborted)
+ await choose('cancel')
+ await wait('#linkMessage[role=alert]')
+ if(!pending[0].aborted)await once(pending[0],'abort',{signal:AbortSignal.timeout(5000)})
+ assert.match(await page.locator('#linkMessage').innerText(),/interrompido/i)
+ assert.equal(await progress.count(),0)
+ assert.equal(await page.inputValue('#secret'),'')
+ assert(!await page.isChecked('#probeConsent'))
+ await page.fill('#secret',key)
+ assert(await page.isDisabled('#probeNow'))
+ await page.locator('#probeConsent').check()
+ await choose('probe')
+ await wait('[data-link=use]')
+ await choose('use')
+ await page.waitForSelector('#consent:enabled')
+ await page.reload()
+ await page.waitForSelector('#consent:enabled')
+ assert(!await page.isChecked('#consent'))
+ assert.equal(count,1)
+ await page.evaluate(()=>window.scrollTo(0,300))
+ await caption('previsao')
+ await page.locator('#consent').check()
+ await visit('#send')
+ await wait('#connectFailure:not([hidden])')
+ assert(!(await page.locator('body').innerText()).includes(key))
+ assert.equal(Number(count),2)
+ await click('useChat')
+ await wait('#chat')
+ await visit('[data-to="gemini"]')
+ await page.waitForSelector('#consent:enabled')
+ await visit('.expenses summary')
+ await page.fill('#maxCalls','1')
+ await click('limit')
+ await wait('#send[data-paused]')
+ assert(await page.isDisabled('#consent'))
+ await visit('.expenses summary')
+ await page.fill('#maxCalls','3')
+ await click('limit')
+ await page.waitForSelector('#consent:enabled')
+ assert(!await page.isChecked('#consent'))
+ await page.locator('#consent').check()
+ await visit('#send')
+ await wait('.focus')
+ await click('strategy')
+ await click('art')
+ await page.waitForSelector('#consent:enabled')
+ assert(!await page.isChecked('#consent'))
+ await page.locator('#consent').check()
+ await visit('#send')
+ await wait('#page')
+ assert.equal(Number(count),4)
+ await click('connect')
+ await wait('[data-link=forget]')
+ page.once('dialog',async d=>d.accept())
+ await choose('forget')
+ await wait('#secret')
+ await choose('chat')
+ await page.waitForFunction(()=>document.querySelector('#linkLabel')?.textContent==='Gemini')
+ assert.deepEqual(errors,[])
+})

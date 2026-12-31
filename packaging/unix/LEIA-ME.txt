@@ -1,0 +1,47 @@
+SPECTRE SALES STUDIO
+0.1.0-beta.1 · @ALVO@
+
+1. Extraia o pacote inteiro em sua pasta pessoal.
+2. Abra “Abrir Spectre@EXT@”. No Linux, escolha executar no terminal.
+   Quem usa o terminal pode entrar na pasta extraída e digitar
+   "./Abrir Spectre@EXT@"
+3. Aguarde o navegador abrir ou copie o endereço 127.0.0.1 exibido na janela.
+4. Escolha Explorar exemplo. Essa opção funciona sem conta ou chave.
+5. Para encerrar, vá a Ajuda no Spectre ou pressione Ctrl+C na janela aberta.
+
+Como usar o plano que já tenho?
+Abra “Usar minha IA”. “Automático” é a primeira opção. Selecione
+ChatGPT (Codex), Claude (Claude Code), Grok (Grok Build) ou Gemini
+(Antigravity). Entre pelo programa oficial e use Detectar no Spectre.
+Se preferir, use “Pelo chat” para copiar e colar ou “Chave de API”
+para conectar a conta de desenvolvedor de qualquer um dos quatro.
+O estúdio é gratuito e local. A IA pode aplicar limites ou custos.
+
+Quer manter um atalho?
+“Instalar Spectre@EXT@” cria uma cópia no seu perfil e já abre o estúdio.
+Use somente em uma conta pessoal, sem sudo. Não sobrescreve instalações.
+• macOS · ~/Applications/Spectre Sales Studio
+• Linux · ~/.local/share/spectre-sales-studio
+  O instalador tenta criar um atalho no menu de aplicativos.
+
+Seu sistema
+• macOS 13.5 ou mais recente. Apple Silicon usa arm64 e Intel usa x64.
+• Linux com glibc 2.28 ou posterior. Em x64, o processador precisa de SSE4.2.
+• A exportação de PDF requer Chrome, Edge ou Chromium compatível instalado.
+• O piloto inclui Node.js e dependências. As conexões de IA dependem de
+  rede e da conta do fornecedor. Use a chave de API somente na sessão.
+
+O pacote é um protótipo, sem assinatura do aplicativo ou notarização.
+Se o sistema bloquear a abertura, mantenha as proteções e fale com quem
+forneceu o pacote. A extração deve preservar as permissões dos executáveis.
+
+Onde fica meu trabalho?
+Os projetos ficam em ~/Documents/Projetos Spectre. Quando essa pasta ainda
+não existe e há uma pasta Projetos Prism em Documentos, ela segue em uso.
+Para escolher outra pasta, use SPECTRE_HOME. PRISM_HOME continua disponível
+se SPECTRE_HOME estiver vazia.
+Não compartilhe a pasta do projeto. Revise o PDF da pasta 07-delivery.
+
+Para desinstalar, encerre o Spectre e remova a pasta do programa. No Linux, se
+estiver presente, remova também o atalho spectre-sales-studio.desktop em
+~/.local/share/applications. Seus projetos ficam em separado.

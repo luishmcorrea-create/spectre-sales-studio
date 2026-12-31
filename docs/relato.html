@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self' file:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Relatar um problema · Spectre Sales Studio</title>
+<link rel="icon" href="marca/orbita.svg">
+<style>
+@font-face{font-family:Manrope;src:url(marca/manrope.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(marca/instrument.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--ink:#fff9f0;--sub:#d0c8bd;--line:#47423b;--gold:#ffd383;--bg:#171614;--shadow:0 12px 32px #0003,inset 0 1px 0 #fff1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -20%,#46362652,transparent 58%),var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;min-height:100vh}
+header,main{max-width:1190px;margin:auto;padding-inline:clamp(16px,5vw,58px)}
+header,.brand,.back,.buttons,.bar{display:flex;align-items:center}
+header,.bar{justify-content:space-between;gap:12px}
+header{min-height:88px}
+.brand{gap:10px;letter-spacing:-.055em;font-size:19px}
+.brand img{width:44px;height:44px}
+.brand strong{font-weight:800}
+a{color:var(--gold);text-underline-offset:4px}
+.back{font-size:14px;gap:8px;min-height:44px;text-decoration:none;color:var(--sub)}
+a:hover{color:var(--ink);text-decoration:underline}
+:focus-visible{outline:3px solid #ffcf72;outline-offset:4px}
+.intro{border-top:1px solid var(--line);padding:clamp(26px,4vw,45px) 0 30px}
+.eyebrow,.status{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:750}
+.eyebrow:before{content:'';width:27px;height:9px;transform:skew(-26deg);background:linear-gradient(to right,#ed7752 26%,transparent 26% 36%,#ffa552 36% 63%,transparent 63% 73%,#ffdb7b 73%)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(42px,6.2vw,72px);font-weight:550;letter-spacing:-.066em;line-height:1.03;margin:12px 0 15px;text-wrap:balance}
+h1 i{font:italic 1.08em/1 Instrument,Georgia,serif;color:var(--gold);letter-spacing:-.035em}
+.intro p{max-width:750px;color:var(--sub);text-wrap:pretty}
+.layout{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(28px,5vw,76px);padding-bottom:42px}
+section,aside,fieldset,.fields,label,select{min-width:0}
+fieldset{border:0;margin:0;padding:0}
+fieldset+fieldset{padding-top:16px;margin-top:26px}
+legend,h2{padding:0;font-size:23px;line-height:1.3;letter-spacing:-.045em;font-weight:650}
+legend span{margin-right:10px;color:var(--gold);font-size:14px;letter-spacing:.01em}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+fieldset:first-child .fields{margin-top:16px}
+.all{grid-column:1/-1}
+label{display:block;color:var(--sub);font-weight:650;font-size:14px}
+select,button{font:inherit;color:var(--ink);border-radius:12px;border:1px solid #645e56;cursor:pointer;min-height:46px}
+select{display:block;width:100%;margin-top:6px;text-overflow:ellipsis;padding:8px 10px;background:#262422;font-size:15px;font-weight:550}
+option{background:#262422;color:var(--ink)}
+select:enabled:hover,button:enabled:hover{border-color:var(--gold)}
+:disabled{cursor:default;opacity:.55}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#393631,#282623);font-size:14px;font-weight:750;padding:9px 16px}
+.plain{background:none;color:var(--sub);border:0;padding:0 3px;font-size:14px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.plain:hover{color:var(--gold)}
+.confirm{background:linear-gradient(155deg,#ffe19b,#ffb94d);color:#211c15;border-color:#ffdb87;box-shadow:var(--shadow)}
+.confirm:enabled:hover{background:#ffe09a}
+.safety{margin-top:22px;padding:0 0 0 14px;border-left:2px solid #e3a352;color:var(--sub);font-size:14px}
+.safety strong{color:var(--ink)}
+aside{background:linear-gradient(145deg,#302d28,#22211f 70%);border:1px solid #534d43;border-radius:23px;padding:clamp(18px,2.6vw,30px);box-shadow:var(--shadow)}
+.status{letter-spacing:.08em;font-size:10px}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:#b5d7b4;box-shadow:0 0 8px #b5d7b466}
+.preview{display:block;margin:20px 0;border-block:1px solid #524d46;padding:18px 0;overflow-wrap:anywhere;white-space:pre-wrap;color:#f1eee8;font:500 14px/1.55 Manrope,system-ui,sans-serif}
+.preview b{color:var(--gold);font-weight:700}
+.buttons{gap:10px;flex-wrap:wrap}
+.buttons button{flex:1 1 auto}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#notice{margin-top:12px;color:var(--sub);font-size:14px}
+noscript{display:block;color:var(--gold);margin-bottom:18px}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr);gap:24px}header{min-height:74px}.intro{padding-bottom:25px}}
+@media(max-width:540px){.brand{font-size:17px;gap:6px}.brand img{width:34px;height:34px}.brand span{display:none}.fields{grid-template-columns:minmax(0,1fr);gap:12px}.back{font-size:13px;gap:4px}select{font-size:16px}.intro p{font-size:15px}.buttons{display:grid;grid-template-columns:minmax(0,1fr)}.status{letter-spacing:.02em;gap:6px}legend,h2{font-size:21px}}
+@media(forced-colors:active){button,select{border:1px solid ButtonText}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="marca/orbita.svg" alt=""><div><strong>Spectre</strong><span> Sales Studio</span></div></div>
+ <a class="back" href="demo.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Demonstração</a>
+</header>
+<main>
+ <div class="intro">
+  <div class="eyebrow">Suporte · Uso offline</div>
+  <h1>Relate um <i>problema.</i></h1>
+  <p>Use um exemplo fictício para reproduzir o problema. Escolha o que aconteceu e confira o relato antes de copiar ou salvar. Nada é enviado.</p>
+ </div>
+ <noscript>Ative o JavaScript local no navegador para montar a prévia. Nenhum dado foi enviado.</noscript>
+ <div class="layout">
+  <section aria-label="Preparar relato">
+   <fieldset>
+    <legend><span>01</span>Onde aconteceu?</legend>
+    <div class="fields">
+     <label>Versão do Spectre<select id="version" autocomplete="off"></select></label>
+     <label>Sistema<select id="os" autocomplete="off"></select></label>
+     <label>Navegador<select id="browser" autocomplete="off"></select></label>
+     <label>Idioma da interface<select id="language" autocomplete="off"></select></label>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend><span>02</span>O que você observou?</legend>
+    <div class="fields">
+     <label class="all">Ação que apresentou problema<select id="action" autocomplete="off" required></select></label>
+     <label id="exampleLabel" hidden>Exemplo usado<select id="example" autocomplete="off"></select></label>
+     <label>Frequência<select id="frequency" autocomplete="off"></select></label>
+     <label class="all">Resultado observado<select id="result" autocomplete="off" required disabled></select></label>
+    </div>
+   </fieldset>
+   <p class="safety"><strong>Houve exposição de dados ou envio sem permissão?</strong> Pare e siga as <a href="https://github.com/luishmcorrea-create/spectre-sales-studio/security/advisories/new">instruções do canal privado</a>. Não compartilhe chaves, arquivos, capturas ou dados do projeto.</p>
+   <button type="button" class="plain" id="clear">Limpar escolhas</button>
+  </section>
+  <aside aria-labelledby="previewTitle">
+   <div class="bar"><h2 id="previewTitle">Seu relato</h2><span class="status">Só local</span></div>
+   <div class="preview" id="preview" role="region" aria-labelledby="previewTitle" tabindex="0"></div>
+   <div class="buttons">
+    <button type="button" class="confirm" id="copy" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>Copiar relato</button>
+    <button type="button" id="save" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4h16v-4"/></svg>Salvar .txt</button>
+   </div>
+   <p id="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+  </aside>
+ </div>
+</main>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+const choices={
+ version:['Não sei','0.1.0-beta.1','Outra versão'],
+ os:['Não informado','Windows','macOS','Linux','Outro sistema'],
+ browser:['Não informado','Chrome','Edge','Chromium','Firefox','Safari','Outro navegador'],
+ language:['Não informado','Português (Brasil)','Inglês','Espanhol','Alemão','Japonês','Francês','Russo','Italiano','Neerlandês','Polonês','Turco','Indonésio','Chinês simplificado','Persa','Tcheco'],
+ example:['Selecione o exemplo','Linha de Barro','Casa de Junho','Chave 15'],
+ frequency:['Não verifiquei','Uma vez','Às vezes','Sempre']
+}
+const open='Abrir o Spectre.'
+const gallery='Escolher “Explorar exemplo”.'
+const read='Abrir a prévia do exemplo escolhido.'
+const copy='Escolher “Criar uma cópia”.'
+const study='Preparar o estudo e abrir o estudo pronto.'
+const outline='Conferir e aprovar a sequência de páginas.'
+const design='Aprovar a direção de arte e abrir as páginas prontas.'
+const edit='Editar o título de uma página e salvar uma nova versão.'
+const proof='Selecionar a versão para entrega e gerar a prova.'
+const exportPDF='Conferir a prova, confirmar a revisão e exportar o PDF.'
+const review=[open,gallery,read,copy,study,outline,design]
+const cases=[
+ ['Instalar o aplicativo',['Abrir o pacote local do sistema.','Seguir as instruções de instalação.'],'O aplicativo fica disponível para abrir.',['O pacote não abre.','A instalação para antes do fim.','Não encontro como abrir o aplicativo.']],
+ ['Abrir o Spectre',[open],'A tela inicial aparece no navegador.',['O navegador não abre.','A página fica em branco.','A abertura não termina.']],
+ ['Ver a galeria',[open,gallery],'A galeria exibe três exemplos com capas.',['A galeria não abre.','Uma ou mais capas não aparecem.','Os controles ficam fora da tela.']],
+ ['Folhear o exemplo',[open,gallery,read,'Avançar uma página e voltar.'],'A prévia muda de página e retorna à anterior.',['A prévia não abre.','A página não muda.','A capa ou o texto aparece cortado.']],
+ ['Criar uma cópia',review.slice(0,4),'Uma cópia editável aparece na biblioteca local.',['A cópia não abre.','A biblioteca não mostra a cópia.','A cópia aparece duas vezes.']],
+ ['Abrir o estudo',review.slice(0,5),'O estudo do exemplo abre com a recomendação e o roteiro.',['O estudo não abre.','O roteiro não aparece.','O texto sai da área de leitura.']],
+ ['Aprovar o roteiro',review.slice(0,6),'A direção de arte abre com a sequência aprovada.',['A aprovação não avança.','A ordem das páginas muda.','Falta uma página.']],
+ ['Conferir a direção de arte',[...review.slice(0,6),'Alternar entre as amostras da direção de arte.'],'A amostra escolhida é exibida por inteiro.',['A amostra fica vazia.','O texto ou a imagem aparece cortado.','Os controles não respondem.']],
+ ['Editar uma página',[...review,edit],'O título muda e as outras páginas permanecem iguais.',['O editor não abre.','A alteração não fica salva.','Outra página também muda.']],
+ ['Comparar versões',[...review,edit,'Abrir “Versões” e comparar a página alterada.'],'A comparação mostra a versão atual e a anterior.',['A versão anterior não aparece.','A comparação fica em branco.','A comparação mostra outra página.']],
+ ['Gerar a prova',[...review,proof],'A prova abre com a versão e o formato escolhidos.',['A geração não termina.','A prova não abre.','O formato ou a versão difere da seleção.']],
+ ['Exportar o PDF',[...review,proof,exportPDF],'A pasta de entrega contém o PDF aprovado.',['A exportação não termina.','O PDF não abre.','O PDF difere da prova.','Não encontro a pasta de entrega.']],
+ ['Retomar o projeto',[...review,edit,'Salvar e sair. Reabrir o projeto na biblioteca.'],'O projeto reabre com o título alterado.',['O projeto não aparece.','O projeto não abre.','A edição mais recente não aparece.']]
+]
+const common=['O botão fica inacessível pelo teclado.','Os controles se sobrepõem.','Um rótulo aparece em outro idioma.']
+const actions=['Selecione a ação',...cases.map(row=>row[0])]
+let results=[],report=''
+function fill(id,labels){
+ byId(id).replaceChildren(...labels.map((label,i)=>new Option(label,String(i))))
+ byId(id).selectedIndex=0
+}
+const value=id=>choices[id][byId(id).selectedIndex]||choices[id][0]
+function update(){
+ const row=cases[byId('action').selectedIndex-1]
+ const needsExample=!!row?.[1].includes(read)
+ byId('exampleLabel').hidden=!needsExample
+ byId('example').disabled=!needsExample
+ byId('example').required=needsExample
+ const hasExample=!needsExample||byId('example').selectedIndex>0
+ const observed=results[byId('result').selectedIndex]
+ const ready=!!(row&&hasExample&&observed&&byId('result').selectedIndex>0)
+ const parts=[
+  ['Spectre Sales Studio',row?.[0]||'Relato de problema'],
+  ['Ambiente',['Versão · '+value('version'),'Sistema · '+value('os'),'Navegador · '+value('browser'),'Idioma · '+value('language'),
+   ...(needsExample?['Exemplo · '+(hasExample?value('example'):'A definir')]:[])].join('\n')],
+  ['Passos para reproduzir',row?row[1].map((s,i)=>(i+1)+'. '+s).join('\n'):'Escolha uma ação para ver os passos.'],
+  ['Resultado esperado',row?.[2]||'A definir'],
+  ['Resultado observado',byId('result').selectedIndex>0&&observed||'A definir'],
+  ['Frequência',value('frequency')]
+ ]
+ const preview=byId('preview')
+ preview.replaceChildren()
+ for(const [title,body] of parts){
+  const heading=document.createElement('b')
+  heading.textContent=title
+  if(preview.childNodes.length)preview.append('\n\n')
+  preview.append(heading,'\n'+body)
+ }
+ report=ready?preview.textContent:''
+ byId('copy').disabled=byId('save').disabled=!ready
+ byId('notice').textContent=ready?'Confira se os passos correspondem ao que aconteceu. Nenhum envio automático.':
+   !row?'Escolha uma ação e o resultado observado.':!hasExample?'Escolha o exemplo usado.':'Escolha o resultado observado.'
+}
+function setAction(){
+ const row=cases[byId('action').selectedIndex-1]
+ results=row?['Escolha o resultado',...row[3],...common]:['Escolha uma ação primeiro']
+ fill('result',results)
+ byId('result').disabled=!row
+ update()
+}
+function reset(){
+ for(const [id,labels] of Object.entries(choices))fill(id,labels)
+ fill('action',actions)
+ setAction()
+}
+for(const select of document.querySelectorAll('select'))select.addEventListener('change',select.id==='action'?setAction:update)
+byId('clear').onclick=()=>{reset();byId('version').focus();byId('notice').textContent='Escolhas removidas. Nada foi enviado.'}
+byId('copy').onclick=async()=>{
+ if(!report)return
+ try{
+  await navigator.clipboard.writeText(report)
+  byId('notice').textContent='Relato copiado. Nada foi enviado.'
+ }catch{
+  const box=byId('preview'),selection=window.getSelection(),range=document.createRange()
+  box.focus()
+  range.selectNodeContents(box)
+  selection.removeAllRanges()
+  selection.addRange(range)
+  byId('notice').textContent='Texto selecionado. Use a opção Copiar do navegador ou Ctrl+C. No Mac, use ⌘C.'
+ }
+}
+byId('save').onclick=()=>{
+ if(!report)return
+ const url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}))
+ const link=document.createElement('a')
+ link.href=url
+ link.download='spectre-relato.txt'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+ byId('notice').textContent='Arquivo preparado. Confira os downloads do navegador. Nada foi enviado.'
+}
+reset()
+</script>
+</body>
+</html>

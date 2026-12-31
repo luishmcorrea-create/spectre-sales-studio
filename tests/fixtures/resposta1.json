@@ -1,0 +1,60 @@
+{
+  "audience": "A compradora da rede recebe e encaminha o PDF, o chef avalia a louça no serviço e a direção decide sobre o investimento.",
+  "decision": "A compradora pode escolher um prato ou uma tigela para consultar as condições de uma amostra física antes de negociar o lote.",
+  "proof": "A ficha vigente explica o processo, mas só com a peça na mesa o chef poderá avaliar o formato, o tamanho e a aparência do esmalte no serviço.",
+  "next": "Responda a esta mensagem no WhatsApp dizendo qual peça gostaria de testar primeiro, prato ou tigela.",
+  "strategy": "Eu abriria com a escolha entre prato e tigela e mostraria o que o chef pode conferir com a peça na mesa. A compradora quer uma linha da casa e já disse que a foto deixa dúvidas sobre cor e tamanho. Com a abertura marcada, a primeira objeção provável é se dá tempo de testar. A apresentação precisa mostrar quando a rede recebe uma previsão e em que momento assume um compromisso. Como o PDF vai circular pelo WhatsApp sem o vendedor, cada página deve esclarecer uma decisão que a compradora possa discutir com o chef e a direção.",
+  "alternative": "Outra opção seria abrir com a identidade visual da linha e comparar a proposta com a louça de catálogo. Pelo critério de saber se a peça funciona na mesa, essa abertura deixa a dúvida da compradora sem resposta. Eu mudaria a ordem se o chef já tivesse validado formato e tamanho e a rede pedisse referências visuais autorizadas para escolher o acabamento, hoje indisponíveis.",
+  "method": "Usei a tarefa de compra para definir a abertura. A rede precisa avaliar uma peça no contexto de uso antes de decidir sobre um lote. Vale confirmar com o chef qual item do cardápio ajudaria a avaliar a peça e com a compradora até quando o teste ainda faria sentido para a abertura.",
+  "evidence": [
+    "Respostas 1 e 4. Segundo a fábrica, a compradora procura uma linha da casa para uma unidade com abertura marcada. O calendário importa, mas a data não foi informada.",
+    "Respostas 3 e 7. A compradora repassa o PDF ao chef e à direção. A avaliação no serviço e o aceite comercial precisam ficar claros sem a presença do vendedor.",
+    "Resposta 4. A dificuldade de julgar cor e tamanho pela foto foi relatada pela compradora. É o motivo para abrir com a avaliação da peça na mesa.",
+    "Resposta 5. A rede usa louça de catálogo. A ideia de que um teste com o cardápio motivaria a troca é uma hipótese da fábrica. Apresentar o teste como sugestão.",
+    "Resposta 6 e ficha-de-amostra.md, revisão 02, Limites. A foto citada não acompanha o material. A descrição do processo é a evidência disponível.",
+    "Ficha-de-amostra.md, revisão 02, Processo disponível. Em até dois dias úteis após receber os dados completos, a oficina responde com viabilidade, custo e previsão de produção da amostra. A regra esclarece a dúvida da resposta 6.",
+    "Ficha-de-amostra.md, revisão 02, Processo disponível. A oficina começa a produzir após o aceite das condições. Aprovar a amostra permite negociar o lote em separado.",
+    "Resposta 8. A fábrica quer saber qual peça a compradora testaria primeiro. Reservar a coleta do uso esperado para a conversa seguinte."
+  ],
+  "warnings": [
+    "Escolher a peça por WhatsApp inicia a conversa. Para completar o pedido, a rede também informa o uso esperado.",
+    "Evitar a expressão solta “em dois dias”. A oficina responde ao pedido em até dois dias úteis após receber os dados completos, com viabilidade, custo e previsão de produção da amostra.",
+    "O custo da amostra ainda será informado. A produção depende do aceite das condições e a entrega antes da abertura não está garantida.",
+    "Aprovar a peça abre a negociação do primeiro lote. Quantidade, transporte, reposição e prazo serão definidos à parte.",
+    "Não há foto disponível nem autorização para divulgar nomes, depoimentos ou imagens de clientes. Usar somente esquemas que expliquem o processo.",
+    "A ficha descreve regras do fornecedor. Evitar afirmações sobre economia, desempenho comprovado ou adesão de outras redes."
+  ],
+  "story": [
+    {
+      "title": "Prato ou tigela para a primeira prova na mesa?",
+      "goal": "Apresentar a amostra física de louça personalizada da Linha de Barro e ligar a escolha à dúvida sobre cor e tamanho antes do primeiro lote."
+    },
+    {
+      "title": "O que o chef pode conferir com a peça na mesa",
+      "goal": "Sugerir uma prova com um item do cardápio. Destacar o formato, o espaço que a peça ocupa e a aparência do esmalte no ambiente de uso."
+    },
+    {
+      "title": "Quando a rede recebe o custo e a previsão da amostra",
+      "goal": "Mostrar que o pedido inclui modelo e uso esperado. Em até dois dias úteis após receber os dados completos, a oficina responde com viabilidade, custo e previsão de produção da amostra. A produção depende do aceite."
+    },
+    {
+      "title": "Aprovar a amostra abre a negociação do lote",
+      "goal": "Explicar à direção que quantidade, custo de transporte, reposição e prazo do lote serão discutidos separadamente. A entrega para a abertura segue em aberto."
+    },
+    {
+      "title": "Qual peça vocês gostariam de testar primeiro?",
+      "goal": "Pedir apenas que a compradora responda à mensagem no WhatsApp com a escolha entre prato e tigela."
+    }
+  ],
+  "art": {
+    "concept": "Uma mesa vista de cima orienta a escolha da compradora. Contornos simples distinguem as duas opções e voltam como marcadores das etapas de avaliação e aceite.",
+    "colors": [
+      "#FFF9F0",
+      "#272320",
+      "#953C20"
+    ],
+    "font": "serif",
+    "motif": "ceramic",
+    "rules": "Páginas 4:5 com uma pergunta ou decisão por tela. Usar o destaque para a escolha e os pontos de aprovação. Desenhar os diagramas localmente, com traços esquemáticos e sem representar acabamento ou escala real. Manter Linha de Barro em texto. Evitar fotos simuladas, efeitos metálicos e logotipo inventado."
+  }
+}

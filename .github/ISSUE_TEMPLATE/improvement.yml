@@ -1,0 +1,26 @@
+name: Proposta de melhoria
+description: Sugira uma melhoria no fluxo de uma apresentação, uma tradução ou uma correção visual.
+title: "[Ideia] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use exemplos fictícios. Não inclua nomes de clientes, links privados, chaves ou arquivos de um projeto real."
+  - type: textarea
+    id: task
+    attributes:
+      label: O que você queria fazer?
+      description: Conte onde estava no Spectre e qual era o objetivo.
+    validations:
+      required: true
+  - type: textarea
+    id: desired
+    attributes:
+      label: O que poderia melhorar?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Como você conferiria o resultado?
+      description: Descreva um exemplo que outra pessoa possa reproduzir.
+

@@ -1,0 +1,100 @@
+/* Escolha compacta e nativa, disponível também com teclado. */
+#languagePicker{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;min-width:64px;min-height:42px;padding:0 10px;margin:0;font-size:13px;font-weight:680;color:var(--ink,#f7f0e8);cursor:pointer;border-radius:22px}
+#languagePicker svg{color:var(--accent)}
+#languagePicker:hover{background:#ffffff0b}
+#languagePicker:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#languagePicker select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#languagePicker option,#language option,#qlang option{color:#fff6ea;background:#272522;font-family:system-ui,sans-serif;font-size:15px}
+html:not(:lang(pt)) :is(.stage-sources,.stage-review,.stage-deck,.stage-art,.stage-study,.stage-strategy,.stage-delivery) :is(.row,.trio,.actions,.nHeading){flex-wrap:wrap}
+html:not(:lang(pt)) :is(button,summary,.eyebrow,.phase,.rail li,.lead,.notice,.nBrief,.fact,.tip,.work h1,.heroText h1){overflow-wrap:anywhere}
+html:not(:lang(pt)) .rail li{line-height:1.3;height:auto;min-height:45px}
+html:not(:lang(pt)) :is(.desk .hero h1,.work h1){text-wrap:balance}
+html:not(:lang(pt)) button{white-space:normal;line-height:1.3}
+html:not(:lang(pt)) .heroText .trio{flex-wrap:wrap}
+html:is(:lang(fa),:lang(ja),:lang(zh)) :is(body,button,input,textarea,select,option,p,summary,h1,h2,h3,h4,b,span,i,li,label,small,.eyebrow){font-family:Manrope,system-ui,sans-serif;letter-spacing:0;line-height:1.55}
+html:is(:lang(fa),:lang(ja),:lang(zh)) :is(h1,.work h1,.desk .hero h1){line-height:1.25;letter-spacing:0}
+html:is(:lang(fa),:lang(ja),:lang(zh)) h1 i{font-style:normal;font-size:1em}
+html:lang(fa) :is(body,button,input,textarea,select,option,p,summary,h1,h2,h3,h4,b,span,i,li,label,small,.eyebrow){font-family:Tahoma,'Noto Sans Arabic',sans-serif}
+html[dir=rtl] :is(.brand,.progress,.swatches,.colorRow,pre,code,.palette,.brand img,.lenses){direction:ltr}
+html[dir=rtl] header #save{margin-left:12px;margin-right:auto}
+html[dir=rtl] .desk .hero .glass{right:auto;left:0;transform:scaleX(-1)}
+html[dir=rtl] :is(.rail li,.project,.nGrid nav button,.answer,.notice,.fact,.directionControls){text-align:start}
+html[dir=rtl] :is(.actions,.trio,.nUtility,.sectionTop,.nHeading) svg:is([data-icon=arrow-right],[data-icon=arrow-left]){transform:scaleX(-1)}
+html[dir=rtl] #root pre{unicode-bidi:plaintext;text-align:start}
+html[dir=rtl] #save::before{margin-left:8px;margin-right:0}
+html[dir=rtl] .rail li svg:last-child:not(:first-child){margin-right:auto;margin-left:0}
+#qlang{max-width:185px}
+@media(max-width:780px){
+  header #save:not(.changed){display:none}
+  header #languagePicker{margin-inline-start:auto}
+  #languagePicker{min-width:44px;padding:0 4px;gap:4px}
+  html:not(:lang(pt)) .desk.returning .hero{grid-template-columns:minmax(0,1fr) 27%}
+  html:not(:lang(pt)) .desk .hero .trio button{min-width:0}
+  html[dir=rtl] .desk.returning .hero{text-align:right}
+  html[dir=rtl] .desk .hero .glass{transform:none}
+  html:not(:lang(pt)) .progressRow{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:560px){
+  header .brand span{display:none}
+  header{gap:5px}
+  header #languagePicker{min-width:40px;padding:0;font-size:12px}
+  header .linkIA{max-width:38%;min-width:0}
+  header .linkIA span{display:none}
+  header .linkIA b{font-size:12px;line-height:1.2}
+  #qlang{max-width:170px}
+}
+@media(max-width:360px){
+  header .brand img{margin:0;width:26px;height:26px}
+  header .brand b{font-size:15px}
+  header .linkIA{padding:6px 9px;max-width:34%}
+  header .helpButton{height:36px;width:36px;min-width:36px}
+  header #languagePicker svg{display:none}
+}
+
+#artPage,.colors span[id^=hex],.nArrange button span,.details code{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .desk.returning .heroText{direction:rtl}
+#languagePicker select{font-family:system-ui,sans-serif}
+@media (min-width:781px){header .brand{flex-shrink:0}}
+@media (max-width:780px){header #languagePicker{margin-inline-start:auto}}
+
+/* Leitor de exemplos. Cada capa usa o próprio HTML da peça em uma moldura isolada. */
+dialog.examples{width:min(1040px,95vw,calc(210dvh - 356px));min-width:min(94vw,680px);max-height:96dvh;padding:clamp(18px,2.7vw,38px);background:radial-gradient(ellipse at 2% 0%,#38342f,transparent 52%),var(--surface)}
+.exTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 24px}
+.exTop h2{margin:4px 0 0;line-height:1.13;font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;overflow-wrap:anywhere}
+.exTop button{align-self:flex-start;width:44px;flex:none;border-radius:50%}
+.exGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.exGrid button[data-example]{display:grid;grid-template-columns:1fr auto;gap:16px 4px;text-align:start;padding:0;min-width:0;align-self:start;color:var(--ink);border:0;border-radius:5px;background:none;box-shadow:none;line-height:1.4}
+.exCover,.exPaper{position:relative;aspect-ratio:4/5;box-shadow:0 6px 14px #0005,0 2px 5px #0005;overflow:hidden;background:var(--well);border-radius:5px}
+.exCover{display:block;grid-column:1/-1;width:100%;transition:transform .2s}
+.examples iframe{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0}
+.exCaption{display:grid;gap:3px;min-width:0;color:var(--sub);font-size:14px;font-weight:450}
+.exCaption strong{font-size:clamp(18px,1.7vw,23px);color:var(--ink);letter-spacing:-.03em;line-height:1.32;font-weight:650}
+.exCaption small{color:var(--accent);font-size:12px;font-weight:650;letter-spacing:.035em}
+.exGrid button:is(:hover,:focus-visible) .exCover{outline:2px solid var(--accent);outline-offset:3px;transform:translateY(-3px)}
+.exGrid button:is(:hover,:focus-visible) :is(strong,svg){color:var(--accent)}
+dialog.examples:has(.exReader:not([hidden])){width:min(95vw,620px);min-width:0;padding:18px 24px}
+.examples:has(.exReader:not([hidden])) .exTop{margin-bottom:14px}
+.examples:has(.exReader:not([hidden])) .exTop h2{font-size:24px}
+.exReader{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.exPaper{width:min(100%,max(212px,calc(76dvh - 154px)));grid-column:1/-1;grid-row:1;margin:auto}
+.exTurn{display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-variant-numeric:tabular-nums}
+.exTurn button{padding:9px;width:44px}
+.exReader button{font-size:14px}
+.exReader [data-copy-example]{padding-inline:13px}
+@media(max-width:685px){
+  dialog.examples{width:95vw;min-width:0;padding:18px}
+  .exTop{margin-bottom:16px}
+  .exGrid{display:flex;flex-direction:column;gap:0}
+  .exGrid button[data-example]{width:100%;grid-template-columns:clamp(74px,23vw,114px) minmax(0,1fr) auto;gap:3.9vw;padding:13px 0}
+  .exGrid button[data-example]+button{border-top:1px solid var(--line);border-radius:0}
+  .exCover{grid-column:1}
+  .exCaption{font-size:13px}
+  .exCaption strong{font-size:17px}
+  .examples button.quiet{min-width:0}
+  .exReader{grid-template-columns:1fr auto;gap:10px}
+  .exReader [data-back]{justify-self:start}
+  .exReader [data-copy-example]{grid-column:1/-1}
+  .exPaper{width:min(100%,max(180px,calc(76dvh - 202px)))}
+  dialog.examples:has(.exReader:not([hidden])){padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.exGrid .exCover{transition:none;transform:none!important}}

@@ -1,0 +1,51 @@
+@font-face{font-family:Manrope;src:url(marca/manrope.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(marca/instrument.woff2);font-weight:400;font-style:italic;font-display:swap}
+:root{--bg:#191816;--ink:#f8f4ec;--sub:#c6c0b7;--gold:#ffcd67;--line:#46433e;--dark:#19150f}
+*{box-sizing:border-box}
+body{color:var(--ink);background:radial-gradient(ellipse at 82% 15%,#302b25 0,transparent 33%),var(--bg);font:16px/1.55 Manrope,Arial,sans-serif;margin:auto;width:min(1180px,90%);letter-spacing:-.02em}
+a,button,select{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:hover,a:hover{color:var(--gold)}
+header,footer,nav,.brand,.buttons,.caption,.calc,.counts,.switch,.steps,.kicker{display:flex;align-items:center;gap:18px}
+header,footer,.caption,.calc{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+nav,footer,.caption{font-weight:600;font-size:14px}
+.brand{gap:6px;font-size:21px;font-weight:800;letter-spacing:-.045em}.brand img{margin-right:5px}.brand span{font-weight:500;color:var(--sub)}
+select{appearance:auto;border:1px solid #555049;padding:5px 8px;border-radius:8px;background:var(--bg)}
+.case{display:grid;grid-template-columns:1.12fr 1fr;column-gap:clamp(44px,7vw,112px);grid-template-rows:auto auto;align-items:center;padding:46px 0 64px}
+.intro{align-self:end}.lesson{align-self:start}.proof{grid-row:1/span 2;grid-column:2;max-width:470px;width:100%;justify-self:center}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-weight:750;font-size:12px;gap:9px;color:#d8cfc0}
+.kicker span{display:block;background:linear-gradient(90deg,#fa632a 0 28%,transparent 28% 36%,#ff982a 36% 63%,transparent 63% 71%,var(--gold) 71% 100%);transform:skew(-22deg);width:33px;height:10px}
+h1,h2{font-weight:620;letter-spacing:-.055em;line-height:1.09}
+h1{font-size:clamp(39px,3.96vw,56px);margin:20px 0 18px}
+i{text-wrap:balance;font:italic 1.1em/1.06 Instrument,Georgia,serif;letter-spacing:-.017em;color:var(--gold);display:block}
+p{color:var(--sub);margin:0}.lead{max-width:49ch;font-size:18px}
+.switch{gap:3px;padding:4px;border:1px solid var(--line);border-radius:22px;background:#141312;width:fit-content;margin:0 auto 18px}
+.switch button,.counts button{font-size:14px;font-weight:750;min-width:96px;line-height:36px;border-radius:20px}
+.switch [aria-pressed=true],.counts [aria-pressed=true]{color:#161310;background:var(--gold)}
+#zoom{position:relative;display:block;cursor:zoom-in;border-radius:4px;box-shadow:0 20px 42px #0005;width:100%}
+#page,.gallery img{border-radius:4px;width:100%;height:auto;display:block;outline:1px solid #ffffff26}
+#zoom span{position:absolute;top:10px;right:10px;background:#0004;color:white;font-size:20px;padding:0 8px;border-radius:50%}
+.caption{font-size:13px;color:var(--sub);margin-top:14px}.caption button,dialog a{color:var(--gold)}
+.steps{gap:clamp(12px,2.5vw,39px);margin:26px 0 16px;border-bottom:1px solid var(--line)}
+.steps button{font-size:15px;border-bottom:2px solid transparent;padding:10px 0;color:var(--sub);margin-bottom:-1px}
+.steps span{font-size:12px;margin-right:7px}.steps [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#detail{min-height:4.65em;color:var(--ink)}
+.calc{margin:18px 0 24px;padding:17px 0;border-block:1px solid var(--line);font-size:13px;color:var(--sub)}
+.counts{margin-top:7px;gap:7px}.counts button{min-width:50px;border:1px solid var(--line);line-height:39px}
+output{text-align:right}output strong{display:block;color:var(--ink);font-size:36px;letter-spacing:-.05em;line-height:1.3}
+.buttons{flex-wrap:wrap;gap:12px 23px;font-size:15px;font-weight:760}
+.primary{padding:13px 19px;border:1px solid #ffdf9b;background:linear-gradient(135deg,#ffdf85,#ffb53d);color:#231a0c;border-radius:13px;box-shadow:0 2px 0 #9f5c0a,0 6px 16px #0005}
+.primary:hover{color:black;filter:brightness(1.06)}small{display:block;margin-top:20px;color:var(--sub);font-size:13px}
+#examples,footer{border-top:1px solid var(--line);padding:46px 0}h2{font-size:40px;margin:0 0 12px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:30px}.gallery a{display:grid;align-content:start}.gallery strong{font-size:20px;margin-top:18px}.gallery span,footer span{font-size:14px;color:var(--sub)}
+footer{justify-content:start;flex-wrap:wrap;padding:26px 0}footer span{margin-left:auto}
+dialog{border:1px solid #59544d;padding:0;background:#211f1c;color:var(--ink);border-radius:14px;max-width:94vw}
+dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+#photo img{display:block;width:auto;height:auto;max-height:88dvh;max-width:93vw}
+dialog .x{position:absolute;top:10px;right:10px;line-height:36px;width:36px;border-radius:24px;background:#131313;color:white;font-size:24px}
+#guide{width:min(570px,92vw);padding:38px}#guide p{margin:17px 0}
+@media(max-width:950px){.case{column-gap:30px}h1{font-size:37px}.steps{gap:15px}.calc{gap:8px}.counts button{min-width:40px}.lead{font-size:16px}output strong{font-size:30px}}
+@media(max-width:760px){body{max-width:540px}header{padding:12px 0;gap:6px}.brand span,nav .guide{display:none}.brand{font-size:19px}.brand img{width:34px;margin:0}nav{gap:10px;font-size:13px}.case{display:flex;flex-direction:column;gap:24px;align-items:stretch;padding:30px 0}.intro,.lesson{width:100%}.proof{align-self:center}.steps{margin:0 0 12px;justify-content:space-between}.steps button{font-size:14px}.steps span{margin-right:4px}.kicker{font-size:10px}.lead{font-size:16px}h1{font-size:clamp(28px,7.9vw,42px);margin:13px 0}.gallery{grid-template-columns:1fr;gap:32px}.caption{font-size:12px}.buttons{justify-content:center;flex-direction:column}.buttons a{text-align:center;width:100%}.buttons button{min-height:44px}#guide{padding:40px 20px 25px}.calc{flex-wrap:wrap}footer{gap:12px}footer span{margin:0}#detail{min-height:0}}
+@media(max-width:369px){.steps span{display:none}header nav a{display:none}.counts{gap:4px}.counts button{min-width:37px}output strong{font-size:26px}.calc{font-size:12px}.caption{gap:4px}}
+

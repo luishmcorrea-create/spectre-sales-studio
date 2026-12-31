@@ -1,0 +1,84 @@
+/* Revisão e conferência. A peça dentro do iframe mantém seus próprios estilos. */
+.pfBar,.pfTools,.pfRow,.pfDownloads,.pfStatus,.pfFormat,.pfRounds label{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.pfBar,.pfRow{justify-content:space-between}
+.pfBar{margin:20px 0 16px;padding:0 0 18px;border-bottom:1px solid var(--line);scroll-margin-top:18px}
+.pfBar button,.pfTools button,.pfDownloads button,.pfModal button,.pfRow button{display:inline-flex;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere;padding:10px 14px}
+.pfBar b,.pfHistory b,.pfCheck b{color:var(--accent);font-variant-numeric:tabular-nums}
+.pfFormat{padding:4px;background:var(--well);border:1px solid #413e39;box-shadow:var(--inset);border-radius:14px;gap:3px}
+.pfFormat button{min-height:38px;background:none;border:1px solid transparent;box-shadow:none;color:var(--sub);border-radius:10px}
+.pfFormat [aria-pressed=true],.pfTools [aria-pressed=true]{border-color:#8b7448;background:linear-gradient(162deg,#504431,#393125);color:#ffda84;box-shadow:var(--raised)}
+.pfTools{margin:0 0 18px;gap:8px}
+.pfTools button{flex:1 1 auto}
+.pfTools [data-action=mark]{flex:0 0 auto}
+.pfBar .pending,.pfError,.pfRelease .critical,.pfFindings .critical small{color:#ffb18e}
+.pfRounds{margin:12px 0 24px}
+.pfRounds label{margin:0;color:var(--sub)}
+.pfRounds select{width:auto;min-width:75px;margin:0}
+.pfRelease{border-top:1px solid var(--line);margin:32px 0 0;padding:28px 0 0;scroll-margin-top:30px}
+.pfRelease h2,.pfModal h2{margin:3px 0 8px;line-height:1.2}
+.pfRow{margin:14px 0}
+.pfRow:first-child{margin-top:0}
+.pfRow label{margin:0;max-width:100%}
+.pfRow select{max-width:100%;margin-bottom:0;text-overflow:ellipsis}
+.pfRow>*,.pfDownloads>*,.pfSplit>*,.pfCompareText>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.pfStatus{margin:16px 0;color:#b6e7c3}
+.pfRelease small,.pfModal small{display:block;color:var(--sub);font-size:13px}
+.pfRelease .pfRow span,.pfLinks bdi{font-size:14px;color:var(--sub)}
+.pfLinks,.pfChoices{padding:14px 18px;border:1px solid var(--line);border-radius:16px;margin:20px 0}
+.pfCheck,.editor .pfCheck{display:flex;gap:11px;align-items:flex-start;cursor:pointer;margin:14px 0;line-height:1.45}
+.pfCheck input[type=checkbox]{margin:1px 0 0;width:18px;height:18px;min-height:18px}
+.pfDownloads{margin:10px 0;gap:9px}
+.pfDownloads button{font-size:13px;padding:9px 11px}
+.pfFindings article{border-inline-start:3px solid #b3a48d;margin:18px 0;padding:4px 18px;overflow-wrap:anywhere}
+.pfFindings .critical{border-color:#ff9972}
+.pfFindings .important{border-color:var(--accent)}
+.pfFindings h3,.pfFindings p{margin:6px 0;font-size:15px;line-height:1.55}
+.pfFindings blockquote{margin:10px 0;font-size:15px;color:var(--ink);font-style:italic}
+.pfModal.wide{width:min(1010px,95vw);padding:clamp(18px,2.6vw,35px);max-height:94dvh;background:radial-gradient(ellipse at 10% 0%,#38352f,transparent 54%),var(--surface)}
+.pfModal h2{font-size:clamp(24px,2vw,34px);letter-spacing:-.042em}
+.pfModal .pfRow:first-child h2{flex:1}
+.pfModal [data-close]{padding:8px;width:44px}
+.pfSplit,.pfCompareText,.pfLocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px);align-items:start}
+.pfSplit{margin-top:20px}
+.pfCompareText{border-top:1px solid var(--line);padding:14px 0 0;margin:16px 0}
+.pfCompareText p{margin:7px 0;color:var(--ink);font-size:16px}
+.pfSticky{position:sticky;top:0;width:min(100%,calc((100dvh - 230px)*.8));margin-inline:auto}
+.pfSticky:has(.landscape){width:100%}
+.pfModal iframe{margin:0 auto 12px;box-shadow:0 6px 18px #0005;pointer-events:none}
+.pfPair iframe:not(.landscape){max-width:min(100%,max(245px,calc((100dvh - 385px)*.8)))}
+.pfPair small{text-align:center;font-variant-numeric:tabular-nums}
+.pfFields label{margin:0 0 14px}
+.pfFields textarea{padding:10px 12px;margin-top:6px;line-height:1.5;min-height:44px}
+.pfLocks{gap:6px 14px;margin-bottom:16px}
+.pfLocks .pfCheck{margin:8px 0}
+.pfCanvas{position:relative}
+.pfRects,.pfDraw{position:absolute;inset:0}
+.pfDraw{touch-action:none;cursor:crosshair}
+.pfDraw:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pfRects b{display:block;position:absolute;border:2px solid #ffc141;background:#ffbd3555;box-shadow:0 0 0 1px #31220b,inset 0 0 0 1px #31220b;text-shadow:0 1px 4px black;color:white;padding:1px 4px;overflow:hidden}
+.pfMarkList .pfRow{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.pfMarkList span{flex:1}
+iframe.landscape{aspect-ratio:16/9}
+.compose iframe.landscape,.finish iframe.landscape{width:100%}
+#inspect:has(.landscape){width:min(calc((100dvh - 130px)*16/9 + 36px),96vw)}
+@media(max-width:800px){
+ .pfBar{gap:10px}
+ .pfFormat{order:3;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pfBar>button,.pfTools button,.pfFormat button{font-size:13px;padding:10px}
+ .pfBar>button{flex:auto}
+ .pfSplit:not(.pfPair),.pfCompareText{grid-template-columns:minmax(0,1fr)}
+ .pfSticky{position:static;width:min(100%,365px)}
+ .pfPair{gap:10px}
+ .pfHistory label,.pfHistory select,.pfRelease .pfRow label{width:100%}
+ .pfRow{gap:10px}
+ .pfRelease button,.pfFields button.primary,.pfDownloads button{flex:auto}
+ .pfModal.wide{max-height:96dvh}
+ .pfModal .pfRow button{padding:10px}
+}
+@media(max-width:480px){
+ .pfTools{gap:6px}
+ .pfTools button,.pfFormat button{padding:9px 7px;gap:5px}
+ .pfModal.wide{padding:14px}
+ .pfLocks{grid-template-columns:minmax(0,1fr)}
+ .pfModal .pfRow button{font-size:13px}
+}

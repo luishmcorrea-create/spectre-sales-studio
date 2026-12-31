@@ -1,0 +1,51 @@
+{
+  "brand": "Linha de Barro",
+  "pages": [
+    {
+      "kind": "cover",
+      "label": "Cerâmica personalizada",
+      "title": "Prato ou tigela para o primeiro teste?",
+      "body": "Fazemos uma amostra física da louça da casa para vocês avaliarem cor e tamanho na mesa antes do primeiro lote.",
+      "points": []
+    },
+    {
+      "kind": "proof",
+      "label": "Na mesa do restaurante",
+      "title": "O que o chef pode conferir no serviço?",
+      "body": "O chef pode servir um item do cardápio na amostra e observar como fica a cor do esmalte sob a luz do salão.",
+      "points": [
+        "O formato favorece a montagem da porção?",
+        "Quanto espaço a peça ocupa na mesa?"
+      ]
+    },
+    {
+      "kind": "process",
+      "label": "Pedido de amostra",
+      "title": "Quando vocês recebem o custo e a previsão?",
+      "body": "Em até dois dias úteis após receber os dados completos, a oficina responde com a viabilidade, o custo e a previsão de produção da amostra.",
+      "points": [
+        "Vocês indicam o modelo e o uso esperado.",
+        "A oficina envia as condições da amostra.",
+        "A produção só começa após o aceite de vocês."
+      ]
+    },
+    {
+      "kind": "proof",
+      "label": "Decisão de compra",
+      "title": "Aprovar a amostra abre a negociação do lote",
+      "body": "Depois da aprovação, negociamos à parte a quantidade, o custo do transporte, a reposição e o prazo do primeiro lote.",
+      "points": [
+        "A entrega para a inauguração não está garantida."
+      ]
+    },
+    {
+      "kind": "action",
+      "label": "Próximo passo",
+      "title": "Qual peça vocês querem testar primeiro?",
+      "body": "Responda com “prato” ou “tigela” à mensagem que enviamos pelo WhatsApp.",
+      "points": []
+    }
+  ],
+  "critique": "Na página 3, o prazo poderia ser lido como data de entrega ou começar a contar com a simples escolha pelo WhatsApp. Na página 4, a direção poderia entender que aprovar a amostra já compromete a rede com o lote e garante a entrega para a abertura. Repetir os dados do pedido na página 5 deixaria duas tarefas para a compradora.",
+  "changes": "Na página 3, reuni prazo, condição de início e conteúdo da resposta em uma frase. Os três passos mostram quais dados enviar e quando começa a produção. Na página 4, separei a negociação do lote da aprovação da peça e explicitei a incerteza sobre a inauguração. Na página 5, pedi apenas que a compradora responda com o nome de uma peça. A montagem visual ainda não foi avaliada."
+}

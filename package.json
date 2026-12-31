@@ -1,0 +1,35 @@
+{
+  "name": "spectre-sales-studio",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "description": "Build sales presentations from a guided brief, review your sources and export a PDF locally.",
+  "author": "Luis Henrique Correa",
+  "license": "MIT",
+  "homepage": "https://luishmcorrea-create.github.io/spectre-sales-studio/",
+  "repository": "github:luishmcorrea-create/spectre-sales-studio",
+  "bugs": "https://github.com/luishmcorrea-create/spectre-sales-studio/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts --open",
+    "serve": "node src/server.ts",
+    "test": "node --test tests/*.test.ts",
+    "build": "tsc -p interface",
+    "check": "tsc --noEmit && tsc -p interface --noEmit"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "playwright-core": "^1.66.1",
+    "saxes": "^6.0.0",
+    "sharp": "^0.35.6",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/yauzl": "^3.4.0",
+    "typescript": "~5.9.3"
+  }
+}

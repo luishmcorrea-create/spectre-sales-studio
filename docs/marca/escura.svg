@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>Spectre Sales Studio</title>
+<g transform="rotate(-20 64 64)">
+ <mask id="gap" maskUnits="userSpaceOnUse" x="-12" y="-12" width="152" height="152">
+ <rect x="-12" y="-12" width="152" height="152" fill="white"/>
+ <path d="M4 63 A60 11 0 0 0 124 63" fill="none" stroke="black" stroke-width="17"/></mask>
+ <circle cx="64" cy="64" r="43" fill="#201E1B" mask="url(#gap)"/>
+ <path d="M111 55 C130 57 132 66 122 71 C102 82 27 82 6 71 C-4 66 -2 57 17 55 L17 59 C-3 65 25 70 64 70 C103 70 131 65 111 59 Z" fill="#201E1B"/>
+</g></svg>

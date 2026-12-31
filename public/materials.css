@@ -1,0 +1,148 @@
+/* Fontes de negócio e conferência local. */
+#materials{margin-block:30px 20px;min-width:0;overflow-wrap:anywhere}
+#materials :is(button,input,select,textarea){max-width:100%}
+#materials .mTitle,#materials .mOverview,#mModal :is(.mBar,.mModalTitle,.mSelectBar){
+ display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap
+}
+#materials h2{margin:0}
+#materials>p{color:var(--sub);margin:9px 0 18px;font-size:15px}
+#materials small{font-size:13px;color:var(--sub);line-height:1.48}
+#materials #mCapacity,#materials #mStatus{font-variant-numeric:tabular-nums}
+#materials .mAdd{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+#materials .mAdd button,#materials .mDrop{min-height:54px}
+#materials .mDrop{
+ position:relative;overflow:hidden;cursor:pointer;display:flex;gap:9px;flex:1 1 212px;margin:0;
+ color:var(--ink);border:1px dashed #958571;border-radius:14px;background:var(--well);box-shadow:var(--inset);padding:14px
+}
+#materials .mDrop .icon,#materials .mAbout summary .icon{color:var(--accent)}
+#materials .mDrop:is(:hover,.mOver,:focus-within){color:var(--accent);border-color:var(--accent);background:#2b241a}
+#materials .mDrop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+#materials #mFormats{display:block;margin-top:12px}
+#materials .mAbout{border-top:none;margin:1px 0 12px}
+#materials .mAbout summary,#materials .mConflict summary{font-size:14px;line-height:1.5;letter-spacing:-.012em}
+#materials summary .icon{margin-right:6px;vertical-align:-3px}
+#materials .mAbout p,#materials .mConflict p{margin:4px 0 14px;font-size:14px;color:var(--sub)}
+#materials .mAbout b{color:var(--ink)}
+#materials .mOverview{margin:0 0 10px;font-weight:640;color:#e8cf9e;font-size:14px;line-height:1.55}
+#materials .mOverview .quiet{font-size:13px;padding:7px 0;min-height:39px}
+#materials .mItems{border:1px solid var(--line);border-radius:19px;box-shadow:var(--lift);background:var(--surface);padding-inline:19px}
+#materials .mItem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 20px;padding-block:12px;min-width:0}
+#materials .mItem+.mItem{border-top:1px solid var(--line)}
+#materials .mItem .mFile{justify-content:start;text-align:left;min-width:0;gap:12px;padding:5px 0;color:var(--ink)}
+#materials .mFile strong{display:block;font-size:15px;font-weight:670;letter-spacing:-.015em;overflow-wrap:anywhere}
+#materials .mFile:hover strong{color:var(--accent)}
+#materials .mFile>span{min-width:0}
+#materials .mGlyph{
+ width:40px;height:42px;display:grid;place-items:center;flex:none;box-shadow:var(--inset);
+ background:var(--well);color:#f5bf71;border-radius:12px
+}
+#materials .mLocator{display:block;color:var(--sub);font-weight:470;font-size:13px;margin-top:4px}
+#materials .mPermit,#materials .mRowTools,#materials .mLocked{display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-width:0}
+#materials .mLocked{font-size:13px;gap:7px;color:var(--sub)}
+#materials .mRowTools{gap:2px;flex-wrap:nowrap}
+#materials .mRowTools button,#mModal .mModalTitle button{width:39px;height:40px;min-height:40px;padding:0}
+#materials .mRowTools [data-material=remove]:hover{color:#ffb487}
+#materials .mCheck{display:flex;align-items:center;gap:9px;margin:0;cursor:pointer;font-size:14px;font-weight:560;min-height:40px}
+#materials .mCheck input[type=checkbox],#mModal .mFragment input{margin:0;cursor:pointer;flex:none}
+#materials .mCheck:has(:checked){color:#ffe3a1}
+#materials .mCheck span{min-width:0;overflow-wrap:anywhere}
+#materials #mMessage{font-size:14px;color:#e6cd98;margin-top:9px}
+#materials #mMessage:empty{display:none}
+#materials .mConflict{margin-top:17px;border:1px solid #735538;border-radius:16px;padding:0 18px 3px;background:#28231c}
+#materials .mConflict summary{color:#ffce8f}
+#materials .mPair,#mModal .mOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#materials .mPair{border-top:1px solid #554734;padding:16px 0}
+#materials .mPair strong{font-size:14px}
+#materials .mPair p{margin:5px 0;color:var(--ink)}
+#materials .mPair button{padding:4px 12px 4px 0;min-height:35px;color:#f4c273;font-size:13px}
+#materials button:focus-visible,#materials input[type=checkbox]:focus-visible{outline:2px solid #ffde90;outline-offset:2px}
+
+#mModal{
+ width:min(600px,95vw);height:fit-content;max-width:96vw;max-height:94dvh;overflow:auto;overscroll-behavior:contain;
+ padding:0;scroll-padding-block:84px 102px;border:1px solid #504c46;color:var(--ink);border-radius:25px;
+ background:#242321;box-shadow:var(--lift),0 23px 90px #000a;scrollbar-width:thin;
+ --inner:clamp(20px,3vw,34px)
+}
+#mModal.mWide{width:min(970px,96vw)}
+#mModal .mModalTitle,#mModal .mBar{position:sticky;background:#242321;z-index:2;flex-wrap:nowrap}
+#mModal .mModalTitle{top:0;padding:22px var(--inner) 13px}
+#mModal .mModalTitle button{border:1px solid var(--line);border-radius:50%;flex:none}
+#materials #mHeading{font-size:clamp(24px,2.5vw,33px);line-height:1.15;font-weight:570;letter-spacing:-.045em;outline:0}
+#mModal .mBody{padding:0 var(--inner) 22px}
+#mModal p{font-size:15px;color:var(--sub);margin:6px 0 16px}
+#mModal .mBody label{margin:14px 0 7px}
+#mModal .mBody .mCheck{margin:0}
+#mModal .mBody label:last-child{margin-bottom:0}
+#mModal .mBody select{font-size:15px}
+#mModal .mBar{bottom:0;gap:10px;padding:15px var(--inner) 20px;border-top:1px solid var(--line)}
+#mModal .mBar>div{display:flex;align-items:center;gap:16px;margin-left:auto}
+#mModal #mStatus{color:var(--sub);font-size:13px;line-height:1.45}
+#mModal #mStatus.mOver{color:#ffb583}
+#mModal .mError,#mModal .mCaution{
+ font-size:14px;margin:8px 0 14px;border:1px solid #7d5336;background:#31251d;color:#ffd2a3;
+ border-radius:13px;padding:11px 15px;max-width:none
+}
+#mModal .mCaution p{margin:0;color:inherit;font-size:14px}
+#mModal .mCaution p+p{margin-top:9px}
+#mModal .mScrollSet{padding:10px 12px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--inset);
+ background:var(--well);max-height:min(37dvh,360px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#mModal .mSelectBar>button{color:#e5cb9b;padding:6px 0;font-size:13px;min-height:37px}
+#mModal .mReview{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:24px;align-items:start}
+#mModal .mCollection{position:sticky;top:76px;min-width:0}
+#mModal .mReview .mScrollSet{padding:8px;max-height:min(49dvh,470px)}
+#mModal .mFragment{display:flex;gap:8px;align-items:center;padding:4px 0 4px 6px;border-radius:11px}
+#mModal .mFragment input:disabled{opacity:.5;cursor:default}
+#mModal .mFragment button{
+ flex:1;display:block;min-width:0;line-height:1.35;color:var(--ink);text-align:left;padding:9px;
+ border:1px solid transparent;font-weight:620;letter-spacing:-.012em
+}
+#mModal .mFragment button[aria-current]{background:#342c1e;color:#ffdb8c;border-color:#93713e}
+#mModal .mFragment button:hover:enabled{border-color:#b1946c;color:#ffdb8c}
+#mModal .mFragment small{display:block;margin-top:4px;font-size:13px;font-weight:455}
+#mModal .mFragment .mPending{color:#ffb99b}
+#mModal .mReader b{display:block;font-size:15px;margin-top:2px}
+#mModal .mPreview{display:block;max-width:100%;width:auto;height:auto;max-height:216px;margin:15px auto;border-radius:4px;box-shadow:var(--raised)}
+#mModal textarea{resize:vertical;min-height:134px;line-height:1.5;white-space:pre-wrap}
+@media(max-width:1120px){
+ #materials .mItem{gap:5px 12px}
+ #materials .mItems{padding-inline:15px}
+ #materials .mPermit{gap:12px}
+ #materials .mRowTools button{width:34px}
+ #materials .mCheck{font-size:13px}
+}
+@media(max-width:720px){
+ #materials .mTitle small{font-size:12px}
+ #materials .mAdd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #materials .mAdd button{padding-inline:7px;font-size:14px}
+ #materials .mAdd button,#materials .mDrop{min-height:47px}
+ #materials .mDrop{grid-column:1/-1;padding:12px}
+ #materials .mOverview{gap:4px;margin-bottom:8px}
+ #materials .mOverview .quiet{min-height:34px}
+ #materials .mItem{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ #materials .mPermit{grid-column:1/-1;grid-row:2;margin-left:0;gap:20px}
+ #materials .mCheck{font-size:14px}
+ #materials .mRowTools{grid-column:2;grid-row:1}
+ #materials .mRowTools button{width:36px}
+ #materials .mFile strong{font-size:14px}
+ #materials .mItem .mFile{gap:9px}
+ #materials .mGlyph{width:32px;height:36px;border-radius:9px}
+ #materials .mPair,#mModal .mReview,#mModal .mOptions{grid-template-columns:minmax(0,1fr);gap:10px}
+ #mModal .mCollection{position:static}
+ #mModal .mReview .mScrollSet{max-height:min(23dvh,165px)}
+ #mModal .mBar{flex-wrap:wrap;padding:12px var(--inner) 15px}
+ #mModal .mBar>div{justify-content:space-between;width:100%;gap:9px}
+ #mModal .mBar button{font-size:13px;padding-inline:12px}
+ #mModal .mBar button.quiet{padding-left:0}
+ #mModal{border-radius:20px;--inner:17px;scroll-padding-bottom:126px}
+ #mModal .mModalTitle{padding-block:15px 9px}
+ #mModal .mBody{padding-bottom:17px}
+ #mModal .mBody select{font-size:16px}
+}
+@media(max-height:500px){
+ #mModal .mModalTitle,#mModal .mBar,#mModal .mCollection{position:static}
+ #mModal .mScrollSet{max-height:42dvh}
+}
+@media(forced-colors:active){
+ #mModal button[aria-current],#materials .mCheck:has(:checked){outline:2px solid Highlight}
+ #materials .mItem,#materials .mDrop,#mModal .mFragment{border:1px solid CanvasText}
+}

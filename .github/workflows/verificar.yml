@@ -1,0 +1,59 @@
+name: Verificar Spectre
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PRISM_TEST_CODEX: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Preparar dependências
+        run: |
+          npm install --global pnpm@11.25.0 --ignore-scripts --no-audit --no-fund
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm check
+      - name: Confirmar plataforma e carregar módulos nativos
+        run: node --input-type=module -e "import sharp from 'sharp'; console.log(process.platform, process.arch, sharp.versions.vips)"
+      - name: Executar suíte completa no Windows
+        if: runner.os == 'Windows'
+        env:
+          SPECTRE_HOME: ${{ runner.temp }}/spectre-teste
+        run: node --test --test-concurrency=2 tests/*.test.ts
+      - name: Verificar geração e leitura do PDF no macOS e Linux
+        if: runner.os != 'Windows'
+        env:
+          SPECTRE_HOME: ${{ runner.temp }}/spectre-teste
+        run: |
+          pnpm exec playwright-core install --only-shell chromium
+          node --test --test-concurrency=2 tests/quality-pdf.test.ts tests/depth.test.ts tests/illustrations.test.ts
+      - name: Instalar a versão publicada por npx e reabrir em perfil limpo
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        timeout-minutes: 6
+        run: python3 packaging/smoke-release.py
+

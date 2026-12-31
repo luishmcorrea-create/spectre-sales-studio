@@ -1,0 +1,28 @@
+node_modules/
+public/build/
+.env*
+!.env.example
+*.log
+*.tmp
+*.bak
+*.pem
+*.key
+*.pfx
+*.p12
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+test-results/
+.playwright/
+Projetos Spectre/
+Projetos Prism/
+packaging/dist/
+packaging/**/.work/
+packaging/windows/teste-instalação.json
+*.exe
+*.tar.gz
+*.zip
+*.sha256
+*.sqlite*
+

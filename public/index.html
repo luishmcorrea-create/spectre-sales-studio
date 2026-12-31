@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="prism" content="PRISM_SESSION">
+<meta name="spectre-language" content="SPECTRE_LANGUAGE">
+<title>Spectre Sales Studio</title><link rel="icon" href="/ui/orbita.png"><link rel="preload" href="/ui/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ui/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/connect.css"><link rel="stylesheet" href="/research.css"><link rel="stylesheet" href="/materials.css">
+<link rel="stylesheet" href="/direction.css"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/narrative.css">
+<link rel="stylesheet" href="/languages.css"><link rel="stylesheet" href="/proof.css"></head>
+<body>
+<header><button type="button" class="brand" data-action="home" aria-label="Spectre Sales Studio, início"><img src="/ui/orbita.png" width="44" height="44" alt=""><b>Spectre</b><span>Sales Studio</span></button>
+<div id="save" role="status"></div><label id="languagePicker"></label><button type="button" class="linkIA" data-action="connect" aria-label="Conectar ou alterar IA"><span aria-hidden="true"></span><b id="linkLabel">Usar minha IA</b></button><button type="button" class="helpButton" aria-label="Ajuda" title="Ajuda" data-action="help">Ajuda</button></header>
+<main id="root" tabindex="-1"><p>Abrindo o estúdio…</p></main>
+<div id="toast" hidden role="alert"></div>
+<dialog id="help" aria-labelledby="help-title">
+<div class="row"><span class="eyebrow">Spectre / Ajuda</span><button class="quiet" data-action="close">Fechar ×</button></div>
+<h2 id="help-title">Como seguir</h2><div id="helpBody"></div>
+<p>Os projetos ficam em <strong>Documentos / Projetos Spectre</strong> ou na pasta anterior, Projetos Prism, se você já usava o estúdio. Uma pasta personalizada tem prioridade. Confira se o local está sincronizado com a nuvem.</p>
+<p>O Spectre é um projeto comunitário, gratuito e sem cadastro. O exemplo funciona offline. Se usar IA externa, confira a conta, os limites e os dados que podem sair deste computador.</p>
+<details><summary>Automatizar pelo terminal</summary><p>Escolha <b>Automático</b> e selecione ChatGPT (Codex), Claude (Claude Code), Grok (Grok Build) ou Gemini (Antigravity). Entre na ferramenta oficial. Clique em Detectar e confira os detalhes da conexão. Você pode testar a conexão com uma palavra fictícia. A execução pode consumir cota ou créditos. Sem acesso, use <b>Continuar pelo chat</b>.</p></details>
+<details><summary>Usar meu plano pelo chat</summary><p>Escolha ChatGPT, Claude, Grok ou Gemini. Use <b>Copiar e abrir</b>, cole o pedido e envie no chat. Copie a resposta completa e escolha <b>Colar e conferir resposta</b> no Spectre. Repita para as páginas. Se o navegador bloquear a área de transferência, use o teclado ou importe um arquivo.</p></details>
+<details><summary>Usar ou esquecer uma chave</summary><p>Em <b>Chave de API</b>, selecione OpenAI, Anthropic, xAI ou Google. Cole a chave do provedor escolhido e autorize o teste. A API pode ter cobrança própria. Para remover a chave, abra a conexão novamente e escolha <b>Esquecer chave</b>. Fechar só a aba não encerra o servidor.</p></details>
+<div class="row"><button class="quiet" data-action="shutdown">Encerrar servidor local</button><small dir="ltr">Spectre Sales Studio · 0.1.0-beta.1</small></div>
+</dialog>
+<dialog id="inspect" aria-label="Prévia ampliada"><div class="row"><button id="leftPage" aria-label="Página anterior"></button><span id="position" aria-live="polite"></span><button id="rightPage" aria-label="Próxima página"></button><button id="exitPreview" aria-label="Fechar prévia" autofocus></button></div>
+<iframe sandbox id="largePage" title="Página ampliada"></iframe></dialog>
+<dialog id="busy" aria-labelledby="activity" aria-describedby="busyStatus busyHint waitnote">
+  <div class="busyHeading"><span class="eyebrow">Spectre Sales Studio</span><small id="busyHint">Pode levar alguns minutos.</small></div>
+  <h2 id="activity"></h2>
+  <div class="busyProgress">
+    <span id="busyStatus" role="status" aria-live="polite" aria-atomic="true"></span>
+    <span id="busyElapsed" dir="ltr" aria-hidden="true"></span>
+  </div>
+  <img class="loadingArt" src="/ui/lentes.webp" alt=""><div class="beam"></div>
+  <p id="waitnote"></p><button data-action="cancel">Interromper</button>
+</dialog>
+<script type="module" src="/build/interface/app.js"></script></body></html>

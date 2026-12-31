@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+umask 077
+fail() {
+  printf '%s\n' "Spectre Sales Studio" "$1" >&2
+  if [ -t 0 ]; then
+    printf '%s' "Pressione Enter para fechar. " >&2
+    read -r answer || :
+  fi
+  exit 1
+}
+unset CDPATH NODE_OPTIONS NODE_PATH
+base=$(cd -P "$(dirname "$0")" && pwd) || exit 1
+[ "$(uname -s)" = "@SYSTEM@" ] || fail "Escolha o pacote para seu sistema."
+case "$(uname -m)" in
+  @MACHINE@) ;;
+  *) fail "Escolha o pacote para a arquitetura deste computador." ;;
+esac
+if [ "@SYSTEM@" = Linux ]; then
+  case "$(getconf GNU_LIBC_VERSION 2>/dev/null || :)" in
+    glibc*) ;;
+    *) fail "Este pacote requer Linux com glibc." ;;
+  esac
+fi
+[ -x "$base/runtime/node" ] || fail "Extraia o pacote completo em uma pasta pessoal com permissão de execução."
+if [ "@MODE@" = install ]; then
+  base=$("$base/runtime/node" "$base/setup.mjs") || fail "Não foi possível instalar. A versão portátil continua disponível em Abrir Spectre."
+  printf 'Instalado em %s\n' "$base"
+fi
+cd "$base/app"
+printf 'Spectre Sales Studio\nAguarde o endereço local. Mantenha esta janela aberta.\n'
+"$base/runtime/node" src/server.ts --open || fail "O Spectre não abriu. Confira a plataforma, a versão do sistema e a integridade do pacote."

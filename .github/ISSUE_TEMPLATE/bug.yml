@@ -1,0 +1,52 @@
+name: Problema no Spectre
+description: Reproduza com um dos exemplos fictícios e descreva o que aconteceu.
+title: "[Problema] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use apenas dados fictícios. Nunca inclua projetos, arquivos, links privados, credenciais ou logs brutos. Em caso de risco de segurança, consulte SECURITY.md e não abra uma discussão pública."
+  - type: input
+    id: version
+    attributes:
+      label: Versão
+      description: Disponível na Ajuda do aplicativo.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Sistema
+      options:
+        - Windows x64
+        - macOS Intel
+        - macOS Apple Silicon
+        - Linux x64
+        - Linux arm64
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador, versão e idioma
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir com um exemplo
+      description: Indique o exemplo, a página e as ações necessárias.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: O que esperava e o que aconteceu
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Revisão de privacidade
+      options:
+        - label: Usei dados fictícios e retirei os dados de pessoas, empresas e credenciais.
+          required: true
+
