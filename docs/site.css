@@ -67,9 +67,22 @@ h2{font-size:clamp(44px,4.4vw,65px);letter-spacing:-.056em;word-spacing:.032em}
 .screen img{width:100%;border-radius:10px}
 .screen>span{font-size:13px;justify-content:space-between;margin:12px 8px 2px}
 .movie{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr)}
-video{display:block;width:min(100%,460px);height:auto;aspect-ratio:4/5;border:1px solid var(--line);border-radius:14px;background:#0e0d0c;justify-self:center;grid-column:1;grid-row:1}
-.movie details{margin-top:30px}
-.movie summary{font-size:18px}
+.clip{width:min(100%,460px);justify-self:center}
+video{display:block;width:100%;height:auto;aspect-ratio:4/5;border:1px solid var(--line);border-radius:14px;background:#0e0d0c}
+.method{align-items:start}
+.method details,#studio details,.movie details{margin-top:24px}
+.method summary,#studio summary,.movie summary{font-size:18px}
+.method details,#studio details{border-top:1px solid var(--line)}
+#studio details{margin-bottom:24px}
+.method h2 i{display:block}
+.approach{counter-reset:step;list-style:none;padding:0}
+.approach li{counter-increment:step;position:relative;padding-left:clamp(40px,4vw,62px)}
+.approach li+li{margin-top:23px;padding-top:23px;border-top:1px solid var(--line)}
+.approach li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;color:var(--amber);font:italic 400 30px/.94 Instrument,Georgia,serif}
+.approach h3{font-size:clamp(22px,1.85vw,27px);letter-spacing:-.044em;margin-bottom:9px}
+.movie .founder{color:var(--amber)}
+.movie>div>p.signature{color:var(--cream);font-weight:700;font-size:15px;margin:22px 0 0}
+.movie>div>p[data-t="scenario"]{font-size:15px;margin:16px 0 0}
 .install,.faq{align-items:start}
 .install .primary{margin-top:12px}
 .install>div>.textlink{margin-top:18px}
@@ -111,11 +124,15 @@ footer .brand{font-size:19px}
  .split{gap:44px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
  .kicker{font-size:11px}
  .heading p{max-width:35%}
+ header{gap:16px}
+ nav{gap:18px}
+}
+@media(max-width:900px){
+ header nav{display:none}
 }
 @media(max-width:840px){
- header nav{display:none}
  .split{grid-template-columns:1fr;gap:32px}
- video{grid-row:auto}
+ .clip{justify-self:start}
  .split>div>p{max-width:630px}
  .hero{padding-block:60px}
  .intro{width:56%}
@@ -156,6 +173,9 @@ footer .brand{font-size:19px}
  .covers p{font-size:15px}
  .split .kicker{margin-bottom:16px}
  .split h2{margin-bottom:20px}
+ .approach li:before{font-size:25px}
+ .approach li+li{margin-top:18px;padding-top:18px}
+ .method details{margin-top:22px}
  .faq h2{margin:0}
  footer .brand{width:100%}
 }

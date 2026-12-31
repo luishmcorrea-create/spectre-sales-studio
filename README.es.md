@@ -10,9 +10,13 @@
 
 <p align="center"><strong>Gratis · Funciona en tu equipo · 15 idiomas · Licencia MIT</strong></p>
 
-# Del briefing a una presentación comercial en PDF
+# Presentaciones comerciales en PDF
 
-Responde a ocho preguntas, elige qué puede leer la IA y revisa cada página antes de enviarla. Spectre Sales Studio exporta un PDF vertical para el móvil y otro horizontal para reuniones.
+**A tu cliente le gusta la propuesta y reenvía el PDF a la dirección. ¿Quién va a defender la idea ahora?**
+
+Spectre Sales Studio te ayuda a preparar la presentación pensando en quien va a tomar la decisión. A partir de ocho respuestas sobre tu negocio y de los materiales que autorices, el estudio trabaja con la IA que elijas para preparar **un análisis comercial, un guion página por página y una dirección de arte acorde con tu marca**.
+
+Comprueba las fuentes, aprueba el hilo narrativo y edita la propuesta en la vista previa. Los documentos de trabajo se quedan en el proyecto. Para el cliente, exporta un PDF vertical para el móvil u horizontal para reuniones.
 
 Explora los ejemplos sin cuenta ni clave. Para propuestas propias puedes usar tu cuenta de IA. El proveedor puede cobrar por el uso.
 
@@ -28,28 +32,27 @@ npx --yes --ignore-scripts https://github.com/luishmcorrea-create/spectre-sales-
 
 En PowerShell de Windows usa `npx.cmd` en lugar de `npx`. El [iniciador](packaging/start.mjs) comprueba el ZIP, instala las dependencias y abre el navegador. Mantén la terminal abierta. Repite el comando para volver a abrirlo. La instalación se guarda en `.spectre-sales-studio` en tu carpeta de usuario. En Windows x64 sin Node.js, extrae el ZIP y abre `Abrir Spectre.cmd`.
 
-## Mira lo que recibe tu cliente
+## La última pregunta es «¿Plato o cuenco?»
 
-Abre un PDF completo. Los tres negocios son ficticios. Las muestras están en portugués.
+La responsable de compras de una cadena de restaurantes pide a **Linha de Barro** que le presente su vajilla. El chef necesita ver si la ración cabe en el plato y cómo se ve el esmalte bajo la luz del comedor. Una foto deja ambas dudas abiertas.
 
-| **Linha de Barro** | **Casa de Junho** | **Chave 15** |
-| :---: | :---: | :---: |
-| [![Linha de Barro](docs/img/Linha-de-Barro.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | [![Casa de Junho](docs/img/Casa-de-Junho.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | [![Chave 15](docs/img/Chave-15.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
-| Cerámica para restaurantes<br>[PDF · 5 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | Alojamiento para equipos<br>[PDF · 10 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | Taller de bicicletas<br>[PDF · 8 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+Descubre cómo ese detalle del encargo influye en las cinco páginas de este [ejemplo ficticio en portugués](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf).
 
-<a id="community"></a>
+| Qué prepara Spectre | Cómo cambia la propuesta |
+| --- | --- |
+| [Análisis comercial](src/tasks.ts) | **Jobs to Be Done** ayuda a identificar lo que necesita hacer el chef. El análisis recomienda ofrecer una muestra. La comparación de proveedores puede esperar hasta que el restaurante pruebe la pieza. |
+| [Mapa de evidencias](src/evidence.ts) | La ficha del taller indica que **responde** en un máximo de dos días hábiles tras recibir todos los datos. La página 4 mantiene el plazo junto al verbo para evitar que se interprete como una fecha de entrega. |
+| [Guion](src/narrative.ts) | La portada invita al chef a probar la vajilla con una receta de la casa. La última página plantea una pregunta que la compradora puede responder por WhatsApp. **¿Plato o cuenco?** |
+| [Dirección de arte](src/design.ts) | El manual de marca define los tonos de papel, carbón y arcilla. Un diagrama explica la prueba en tres pasos. El chef evalúa el color del esmalte en la pieza real. |
 
-## Haz tu primera contribución
+**¿Cómo elige Spectre el método?** Las [instrucciones de investigación](src/tasks.ts) piden a la IA que compare dos estrategias, explique qué descartó y aplique un marco de ventas solo si influye en una decisión. SPIN ayuda a explicar una consecuencia comprobable. Value Selling es útil cuando hay datos para demostrar el ahorro. Puedes revisar las fuentes, las hipótesis y lo que falta por confirmar.
 
-Creé Spectre porque necesitaba una presentación para un proyecto mío. Es mi primer proyecto de código abierto. Me gustaría saber qué página cambiarías y por qué.
+## Qué puedes cambiar antes de enviar la propuesta
 
-- **Ventas y diseño** · [Prueba la página 8](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=es). ¿Se entiende cuánto paga cada huésped?
-- **Idiomas** · Abre Chave 15 en otro idioma. ¿Queda claro qué piezas se cobran aparte?
-- **Código** · [Añade una prueba de revisión](tests/revisions.test.ts) que proteja el precio al editar otra página.
-
-**[Sugerir una mejora](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=improvement.yml)** · [Informar de un problema](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=bug.yml) · [Contribuir](CONTRIBUTING.md)
-
-Usa datos ficticios. [Comunica los problemas de seguridad en privado](SECURITY.md).
+- **Narrativa y páginas.** Revisa la función de cada página, edita el argumento y la transición, cambia el orden o elimina páginas intermedias. La extensión depende de lo que necesite entender el cliente.
+- **Dirección de arte.** En **Ajustar el diseño**, escribe «Quiero más espacio, fondo claro y sin fotos» y pulsa **Probar en la vista previa**. Revisa la portada, una página de contenido y la que requiere más atención. Compara las vistas para móvil y ordenador.
+- **Vista previa y versiones.** Edita el texto junto a la página sin usar IA. Elige **Cambiar solo el diseño** para probar otro estilo conservando el texto aprobado.
+- **Revisión con IA.** En **Indicaciones generales**, pide a la IA que añada, divida, combine o elimine páginas. Compara las versiones. Si cambia la secuencia, aprueba o descarta la revisión completa. Si se mantiene, puedes elegir los cambios por separado.
 
 ## Una página que ayuda a decidir
 
@@ -61,6 +64,41 @@ Un equipo quiere pasar dos noches en Casa de Junho, un alojamiento ficticio en B
 | El reparto de las camas ayuda a organizar al equipo. Falta hacer las cuentas. | La casa entera cuesta **R$ 6600 por las dos noches**. Si van 6 personas, cada una paga R$ 1100. Si van 8, paga R$ 825. Solo con 12 huéspedes el precio baja a R$ 550 por persona. |
 
 La [demostración](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=es) muestra este cambio. Si tienes el repositorio completo en tu equipo, abre `docs/demo.html` en el navegador. Para editar y exportar, usa la aplicación. Las capturas y el PDF de muestra están en portugués.
+
+## Mira lo que recibe tu cliente
+
+Abre un PDF completo. Los tres negocios son ficticios. Las muestras están en portugués.
+
+| **Linha de Barro** | **Casa de Junho** | **Chave 15** |
+| :---: | :---: | :---: |
+| [![Linha de Barro](docs/img/Linha-de-Barro.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | [![Casa de Junho](docs/img/Casa-de-Junho.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | [![Chave 15](docs/img/Chave-15.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+| Cerámica para restaurantes<br>[PDF · 5 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | Alojamiento para equipos<br>[PDF · 10 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | Taller de bicicletas<br>[PDF · 8 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+
+## Las 12 páginas que dieron origen a Spectre
+
+Necesitaba preparar una presentación de ventas para un proyecto propio. Probé herramientas de presentaciones, se lo pedí directamente a Claude y usé GPT a través de Codex. Por mucho que explicara lo que buscaba, no conseguía la calidad que tenía en mente.
+
+Quería que cada página tuviera una razón de ser. ¿Por qué empezar con este argumento? ¿Qué pruebas tenía para respaldar esa promesa? ¿Qué entendería mejor el cliente al ver una foto?
+
+Tuve que explicar el negocio una y otra vez, pedir estudios, comprobar las referencias y probar distintas formas de contar la historia. Rehice el guion y la dirección de arte hasta que funcionaron juntos. **La versión final tenía 12 páginas. Lo que más tiempo me llevó fue descubrir cómo llegar a ellas.**
+
+Al terminar, me di cuenta de que podía aprovechar lo aprendido. Los argumentos y el diseño eran propios de aquel negocio. La forma de investigar, elegir el método de venta y decidir qué debía mostrar cada página podía ayudar a otras personas.
+
+Así nació Spectre, mi primer proyecto de código abierto. Reuní las preguntas y los criterios de creación y revisión que me habría gustado encontrar al empezar para que puedas aplicarlos a tu negocio y ahorrarte muchos intentos fallidos.
+
+<a id="community"></a>
+
+## Haz tu primera contribución
+
+Si trabajas en ventas, diseño, producto o desarrollo, me encantaría saber qué página cambiarías y por qué.
+
+- **Ventas y diseño** · [Prueba la página 8](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=es). ¿Se entiende cuánto paga cada huésped?
+- **Idiomas** · Abre Chave 15 en otro idioma. ¿Queda claro qué piezas se cobran aparte?
+- **Código** · [Añade una prueba de revisión](tests/revisions.test.ts) que proteja el precio al editar otra página.
+
+**[Sugerir una mejora](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=improvement.yml)** · [Informar de un problema](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=bug.yml) · [Contribuir](CONTRIBUTING.md)
+
+Usa datos ficticios. [Comunica los problemas de seguridad en privado](SECURITY.md).
 
 ## Primeros pasos
 

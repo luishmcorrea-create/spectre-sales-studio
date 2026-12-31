@@ -10,9 +10,13 @@
 
 <p align="center"><strong>Gratuito · Roda no seu computador · 15 idiomas · Licença MIT</strong></p>
 
-# Do briefing à apresentação comercial em PDF
+# Apresentações comerciais em PDF
 
-Responda a oito perguntas, escolha o que a IA pode ler e revise cada página antes de enviar. O Spectre Sales Studio cria uma versão vertical para o celular e outra horizontal para a reunião.
+**Seu cliente gostou da proposta e encaminhou o PDF pra diretoria. Quem vai defender a ideia agora?**
+
+O Spectre Sales Studio ajuda você a montar a apresentação pensando em quem vai tomar a decisão. Com oito respostas sobre o seu negócio e os materiais que você autoriza, o estúdio trabalha com a IA que você escolher para preparar **um estudo comercial, um roteiro página a página e uma direção de arte para a sua marca**.
+
+Você confere as fontes, aprova a narrativa e edita a proposta na prévia. O material de apoio fica no projeto. Para o cliente, você exporta o PDF vertical para celular ou horizontal para reunião.
 
 Explore os exemplos sem cadastro ou chave. Em propostas próprias, você pode usar sua conta de IA. O provedor pode cobrar pelo uso.
 
@@ -30,30 +34,27 @@ No PowerShell do Windows, use `npx.cmd` no lugar de `npx`. O comando baixa o ZIP
 
 **Sem Node.js no Windows x64?** Extraia o [ZIP](https://github.com/luishmcorrea-create/spectre-sales-studio/releases/download/v0.1.0-beta.2/spectre-sales-studio-0.1.0-beta.2-source.zip) e abra `Abrir Spectre.cmd`. Na primeira abertura, confirme os downloads.
 
-## Veja o que chega ao cliente
+## Por que a última página pergunta “Prato ou tigela?”
 
-Abra um PDF completo. Os três negócios são fictícios.
+Uma compradora de uma rede de restaurantes quer conhecer a louça da **Linha de Barro**. O chef precisa saber se a porção cabe no prato e como a cor do esmalte fica sob a luz do salão. Uma foto deixa as duas dúvidas em aberto.
 
-| **Linha de Barro** | **Casa de Junho** | **Chave 15** |
-| :---: | :---: | :---: |
-| [![Linha de Barro](docs/img/Linha-de-Barro.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | [![Casa de Junho](docs/img/Casa-de-Junho.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | [![Chave 15](docs/img/Chave-15.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
-| Cerâmica para restaurantes<br>[PDF · 5 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | Hospedagem para equipes<br>[PDF · 10 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | Oficina de bicicletas<br>[PDF · 8 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+Veja como essa informação do briefing muda as cinco páginas do [exemplo fictício](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf).
 
-<a id="community"></a>
-
-## Um jeito de contribuir hoje
-
-Criei o Spectre porque precisava montar uma apresentação para um projeto meu. É meu primeiro projeto open source. Se você trabalha com vendas, design, produto ou desenvolvimento, queria muito saber em que página você mudaria alguma coisa e por quê.
-
-| Se você gosta de… | Experimente |
+| O que o Spectre prepara | Como isso muda a proposta |
 | --- | --- |
-| Vendas e design | [Abra a página 8](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=pt). Está claro quanto cada pessoa paga? Conte o que faltou. |
-| Idiomas | Abra a Chave 15 em outro idioma. A diferença entre o preço da revisão e o das peças continua clara? Sugira uma frase melhor. |
-| Código | [Acrescente um teste de revisão](tests/revisions.test.ts) que proteja o preço ao editar o texto de outra página. |
+| [Estudo comercial](src/tasks.ts) | **Jobs to Be Done** ajuda a identificar o que o chef precisa fazer. O estudo recomenda oferecer uma amostra. A comparação entre fornecedores pode esperar até o restaurante testar a peça. |
+| [Mapa de evidências](src/evidence.ts) | A ficha da oficina diz que ela **responde** em até dois dias úteis após receber os dados completos. A página 4 mantém o prazo junto do verbo para evitar que pareça uma promessa de entrega. |
+| [Roteiro](src/narrative.ts) | A capa convida o chef a testar a louça com a receita da casa. A última página pede uma escolha que a compradora pode fazer pelo WhatsApp. **Prato ou tigela?** |
+| [Direção de arte](src/design.ts) | O manual da marca orienta os tons de papel, carvão e argila. Um diagrama explica o teste em três passos. O chef avalia a cor do esmalte na peça real. |
 
-**[Sugerir uma melhoria](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=improvement.yml)** · [Relatar um problema](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=bug.yml) · [Enviar uma contribuição](CONTRIBUTING.md)
+**Como o Spectre escolhe o método?** As [instruções de pesquisa](src/tasks.ts) orientam a IA a comparar duas estratégias, explicar o que descartou e usar um framework só quando ele mudar uma decisão. SPIN ajuda a mostrar uma consequência comprovável. Value Selling faz sentido quando há dados para demonstrar a economia. Você confere as fontes, as hipóteses e o que ainda precisa validar.
 
-Use exemplos fictícios. Se encontrar um problema de segurança, [avise em privado](SECURITY.md).
+## O que você pode mudar antes de enviar
+
+- **Narrativa e páginas.** Reveja a função de cada página, edite o argumento e a transição, mude a ordem ou retire páginas intermediárias. A extensão depende do que a venda precisa explicar.
+- **Direção de arte.** Em **Quero refinar**, escreva “Quero mais respiro, fundo claro e sem fotos” e clique em **Testar na amostra**. Veja como a mudança afeta a capa, uma página de conteúdo e a que exige mais cuidado. Confira as prévias para celular e computador.
+- **Prévia e versões.** Edite o texto ao lado da página sem usar IA. Com **Alterar só a arte**, preserve o texto aprovado e teste outro visual.
+- **Revisão com IA.** Em **Orientação geral**, peça para incluir, dividir, juntar ou retirar páginas. Compare as versões. Se a sequência mudar, você aprova ou descarta a proposta inteira. Com a mesma sequência, pode escolher trecho por trecho.
 
 ## Uma página que muda a decisão
 
@@ -65,6 +66,43 @@ Uma equipe está cotando duas noites na Casa de Junho, uma pousada fictícia. Qu
 | A distribuição das camas ajuda a organizar a equipe. Ainda falta fazer a conta. | A casa custa **R$ 6.600 pelas duas noites**. Para 6 pessoas, são R$ 1.100 por pessoa. Para 8, R$ 825. Só com 12 o valor cai para R$ 550. |
 
 A [demonstração](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=pt) mostra essa mudança. Se tiver o repositório completo no computador, abra `docs/demo.html` no navegador. Para editar e exportar, use o aplicativo.
+
+## Veja o que chega ao cliente
+
+Abra um PDF completo. Os três negócios são fictícios.
+
+| **Linha de Barro** | **Casa de Junho** | **Chave 15** |
+| :---: | :---: | :---: |
+| [![Linha de Barro](docs/img/Linha-de-Barro.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | [![Casa de Junho](docs/img/Casa-de-Junho.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | [![Chave 15](docs/img/Chave-15.png)](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+| Cerâmica para restaurantes<br>[PDF · 5 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Linha-de-Barro.pdf) | Hospedagem para equipes<br>[PDF · 10 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Casa-de-Junho.pdf) | Oficina de bicicletas<br>[PDF · 8 páginas](https://luishmcorrea-create.github.io/spectre-sales-studio/Chave-15.pdf) |
+
+## As 12 páginas que deram origem ao Spectre
+
+Eu precisava montar uma apresentação de vendas pra um projeto meu. Testei ferramentas de apresentação, fiz pedidos direto ao Claude e usei o GPT pelo Codex. Mesmo explicando o que eu queria, não conseguia chegar à qualidade que eu tinha em mente.
+
+Eu queria que cada página tivesse um motivo pra estar ali. Por que abrir com esse argumento? O que eu tinha pra sustentar aquela promessa? O que uma foto ajudaria o cliente a entender?
+
+Pra responder a essas perguntas, tive que explicar o negócio várias vezes, pedir estudos, conferir as referências e testar diferentes formas de contar a história. Refiz o roteiro e a direção de arte até os dois funcionarem juntos. **A versão final tinha 12 páginas. O que mais me custou tempo foi descobrir como chegar nelas.**
+
+Quando terminei, percebi que podia reaproveitar o que tinha aprendido. Os argumentos e o visual eram daquele negócio. Mas o jeito de pesquisar, escolher o método de venda e decidir o que cada página precisava mostrar podia ajudar outras pessoas.
+
+Foi assim que nasceu o Spectre, meu primeiro projeto open source. Reuni nele as perguntas e os critérios de criação e revisão que eu queria ter encontrado lá no começo, pra você poder partir do seu negócio e poupar boa parte desse tempo de tentativa e erro.
+
+<a id="community"></a>
+
+## Um jeito de contribuir hoje
+
+Se você trabalha com vendas, design, produto ou desenvolvimento, queria muito saber qual página você mudaria e por quê.
+
+| Se você gosta de… | Experimente |
+| --- | --- |
+| Vendas e design | [Abra a página 8](https://luishmcorrea-create.github.io/spectre-sales-studio/demo.html?lang=pt). Está claro quanto cada pessoa paga? Conte o que faltou. |
+| Idiomas | Abra a Chave 15 em outro idioma. A diferença entre o preço da revisão e o das peças continua clara? Sugira uma frase melhor. |
+| Código | [Acrescente um teste de revisão](tests/revisions.test.ts) que proteja o preço ao editar o texto de outra página. |
+
+**[Sugerir uma melhoria](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=improvement.yml)** · [Relatar um problema](https://github.com/luishmcorrea-create/spectre-sales-studio/issues/new?template=bug.yml) · [Enviar uma contribuição](CONTRIBUTING.md)
+
+Use exemplos fictícios. Se encontrar um problema de segurança, [avise em privado](SECURITY.md).
 
 ## Para começar
 
