@@ -14,8 +14,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  ambiente:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node .github/teste-perfil.cjs
   verificar:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.event_name != 'pull_request'
     strategy:
       fail-fast: false
       matrix:
