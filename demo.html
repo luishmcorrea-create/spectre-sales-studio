@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; font-src 'self' file:; style-src 'self' file:; script-src 'self' file:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Spectre Sales Studio · Casa de Junho</title>
+<link rel="icon" href="marca/favicon.png"><link rel="stylesheet" href="demo.css"><script defer src="demo.js"></script>
+</head><body>
+<header><a class="brand" href="index.html"><img src="marca/orbita.svg" alt="" width="45" height="45">Spectre <span>Sales Studio</span></a><nav><a href="#examples" data-l="examples">Exemplos</a><button class="guide" data-l="open">Como começar</button><select aria-label="Idioma / Language / Idioma" id="lang"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select></nav></header>
+<main>
+<section class="case">
+<div class="intro"><div class="kicker"><span></span>Casa de Junho &nbsp; / &nbsp; <b data-l="case">Caso fictício</b></div>
+<h1><span data-l="h1">A casa custa R$ 6.600.</span> <i data-l="h2">Quanto cada um paga?</i></h1>
+<p class="lead" data-l="lead">A equipe ainda não sabe quantas pessoas vão. Compare duas versões da página que vai circular no grupo.</p></div>
+<div class="proof">
+<div class="switch" role="group" aria-label="Página 8 / Page 8 / Página 8"><button data-view="antes" data-l="before" aria-pressed="false">Antes</button><button data-view="depois" data-l="after" aria-pressed="true">Depois</button></div>
+<button id="zoom" aria-haspopup="dialog"><img id="page" src="img/depois.png" width="1440" height="1800" alt="Página 8 com o preço total e o rateio entre 6, 8 ou 12 pessoas"><span aria-hidden="true">⤢</span></button>
+<div class="caption"><span data-l="caption">Página 8 de 10 · PDF em português</span><button id="enlarge" data-l="expand">Ampliar</button></div>
+</div>
+<div class="lesson">
+<div class="steps" role="group" aria-label="Processo / Process"><button data-step="0" aria-pressed="false"><span>01</span><b data-l="brief">Pedido</b></button><button data-step="1" aria-pressed="false"><span>02</span><b data-l="source">Fonte</b></button><button data-step="2" aria-pressed="true"><span>03</span><b data-l="decision">Decisão</b></button></div>
+<p aria-live="polite" id="detail">A versão final mantém a divisão dos quartos e mostra a conta por pessoa. O total da estadia continua igual.</p>
+<div class="calc"><div><strong data-l="guests">Hóspedes</strong><div class="counts"><button data-n="6" aria-pressed="false">6</button><button data-n="8" aria-pressed="true">8</button><button data-n="12" aria-pressed="false">12</button></div></div><output aria-live="polite"><strong id="price">R$ 825</strong><span data-l="person">por pessoa · duas noites</span></output></div>
+<div class="buttons"><a href="Casa-de-Junho.pdf" class="primary" target="_blank" rel="noopener"><span data-l="pdf">Ver o PDF completo</span> ↗</a><button class="guide" data-l="try">Criar minha versão</button></div>
+<small data-l="local">Demonstração offline com conteúdo salvo. Sem envio de dados ou consumo de IA.</small></div>
+</section>
+<section id="examples"><h2 data-l="examples">Exemplos</h2><p data-l="gallery">Abra os PDFs em português. No estúdio, as três apresentações estão disponíveis em 15 idiomas.</p>
+<div class="gallery">
+<a href="Linha-de-Barro.pdf" target="_blank" rel="noopener"><img src="img/Linha-de-Barro.png" alt="" loading="lazy"><strong>Linha de Barro ↗</strong><span data-l="barro">Cerâmica · 5 páginas</span></a>
+<a href="Casa-de-Junho.pdf" target="_blank" rel="noopener"><img src="img/Casa-de-Junho.png" alt="" loading="lazy"><strong>Casa de Junho ↗</strong><span data-l="casa">Hospedagem · 10 páginas</span></a>
+<a href="Chave-15.pdf" target="_blank" rel="noopener"><img src="img/Chave-15.png" alt="" loading="lazy"><strong>Chave 15 ↗</strong><span data-l="chave">Condomínios · 8 páginas</span></a>
+</div></section>
+</main>
+<footer><button class="guide" data-l="open">Como começar</button><a href="relato.html" data-l="report">Relatar um problema</a><span>0.1.0-beta.1</span></footer>
+<dialog id="photo" aria-label="Casa de Junho"><button class="x" autofocus aria-label="Fechar / Close / Cerrar">×</button><img src="img/depois.png" alt="Casa de Junho"></dialog>
+<dialog id="guide"><button class="x" autofocus aria-label="Fechar / Close / Cerrar">×</button>
+<h2 data-l="open">Como começar</h2>
+<p data-l="step1">Com o Spectre aberto no seu computador, clique em Explorar exemplo e escolha Casa de Junho. Folhear o exemplo não cria um projeto.</p>
+<p data-l="step2">Escolha Criar uma cópia. Avance pelo estudo pronto, aprove o roteiro e a direção de arte. Na revisão, escolha a página 8 e use Editar texto.</p>
+<p data-l="step3">Confira o valor total e para quantas pessoas ele vale. Gere uma prova, abra o arquivo e confirme a exportação. Só o PDF aprovado deve seguir para o comprador.</p>
+<p data-l="step4">O exemplo é gratuito e funciona offline. Para projetos próprios, o terminal, o chat ou a API podem usar créditos da sua conta. Cada envio automático depende de aprovação.</p>
+<a href="https://github.com/luishmcorrea-create/spectre-sales-studio/blob/main/docs/instalacao.md" data-l="install">Guia de instalação local</a>
+</dialog></body></html>
+
